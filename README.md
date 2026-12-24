@@ -6,6 +6,15 @@ A curated directory of public projects for AI-assisted 3D modeling, parametric C
 
 The web directory supports English and Simplified Chinese, full-text search, category and year filters, and card and list views. For offline browsing, download the standalone HTML file and open it in your browser.
 
+[![Directory screenshot showing the project overview, search bar, and category filters](doc/media/directory-preview.png)](https://12wfhe.github.io/awesome-Ai-3D-modeling-Repo/)
+
+<details>
+<summary>Watch the directory scroll</summary>
+
+[![Scroll-through preview of the filters, headless 3D engines, CAD tools, and 3D generation projects](doc/media/directory-scroll.gif)](https://12wfhe.github.io/awesome-Ai-3D-modeling-Repo/)
+
+</details>
+
 <!-- catalog:start -->
 ## Contents
 
