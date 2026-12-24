@@ -1,0 +1,3132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A bilingual directory for AI-assisted 3D modeling, parametric CAD, 3D generation, and reconstruction." />
+  <title>Awesome AI 3D Modeling</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-muted: #eef1f5;
+      --border: #dfe4ec;
+      --border-strong: #c5cedb;
+      --text: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --accent: #2563eb;
+      --on-accent: #ffffff;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --star-bg: #fef9c3;
+      --star-text: #a16207;
+      --star-border: #fde047;
+      --year-bg: #111827;
+      --year-text: #ffffff;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius: 12px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-muted: #1a2233;
+      --border: #232e42;
+      --border-strong: #33425c;
+      --text: #f3f4f6;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #60a5fa;
+      --on-accent: #0b0f17;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-border: rgba(96, 165, 250, 0.35);
+      --star-bg: rgba(234, 179, 8, 0.16);
+      --star-text: #facc15;
+      --star-border: rgba(250, 204, 21, 0.35);
+      --year-bg: #e2e8f0;
+      --year-text: #0f172a;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.16s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background: var(--surface-muted);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: var(--on-accent);
+      border-color: var(--accent);
+    }
+
+    .btn.primary:hover:not(:disabled) {
+      opacity: 0.92;
+    }
+
+    .sync-status {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 20px 8px;
+      display: none;
+    }
+
+    .sync-status.visible {
+      display: block;
+    }
+
+    /* Main container */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    .intro {
+      margin-bottom: 20px;
+      padding: clamp(24px, 5vw, 56px);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius);
+      background: linear-gradient(115deg, var(--accent-soft), var(--surface));
+    }
+
+    .intro h1 {
+      margin: 0;
+      font-size: clamp(1.9rem, 5vw, 3.6rem);
+      line-height: 1.12;
+      letter-spacing: -0.04em;
+    }
+
+    .intro p {
+      max-width: 62ch;
+      margin: 12px 0 0;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 640px) {
+      .topbar { position: static; }
+    }
+
+    /* Stats & Recommendation strip */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1.1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .summary-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin: 0 0 12px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .stat-box {
+      background: var(--surface-muted);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .stat-value {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .stat-value.stars-accent {
+      color: var(--star-text);
+    }
+
+    .stat-label {
+      margin-top: 4px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .guide-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .guide-list strong {
+      color: var(--text);
+    }
+
+    /* Controls Bar */
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 260px;
+      max-width: 420px;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 12px 9px 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.89rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-muted);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 2px;
+      border: 1px solid var(--border);
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .segmented button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sort-select {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 30px 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      outline: none;
+      background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%), linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+      background-position: calc(100% - 15px) 52%, calc(100% - 10px) 52%;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+    }
+
+    .sort-select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-row-split {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      align-items: center;
+    }
+
+    .filter-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 2px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .chip.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    /* Section Header */
+    .group-section {
+      margin-bottom: 34px;
+    }
+
+    .group-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .group-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .group-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+    }
+
+    .group-count {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .group-desc {
+      margin: 6px 0 0;
+      width: 100%;
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+    }
+
+    /* Card Grid */
+    .repo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+      gap: 14px;
+    }
+
+    .repo-grid.compact {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+
+    .repo-card {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      position: relative;
+    }
+
+    .repo-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent);
+    }
+
+    .repo-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .repo-grid.compact .repo-card {
+      flex-direction: row;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 16px;
+    }
+
+    @media (max-width: 820px) {
+      .repo-grid.compact .repo-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .card-top > :first-child { min-width: 0; }
+
+    .repo-grid.compact .card-top {
+      min-width: min(270px, 100%);
+      margin-bottom: 0;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .repo-name-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .rank-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .repo-name {
+      font-size: 1rem;
+      font-weight: 750;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      letter-spacing: -0.01em;
+      overflow-wrap: anywhere;
+    }
+
+    .repo-card:hover .repo-name {
+      color: var(--accent);
+    }
+
+    .arrow-icon {
+      opacity: 0.45;
+      transition: transform 0.16s ease, opacity 0.16s ease;
+      flex-shrink: 0;
+    }
+
+    .repo-card:hover .arrow-icon {
+      opacity: 1;
+      transform: translate(2px, -2px);
+    }
+
+    .repo-slug {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      margin-bottom: 8px;
+      word-break: break-all;
+    }
+
+    .repo-grid.compact .repo-slug {
+      margin-bottom: 0;
+    }
+
+    .badges-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .repo-grid.compact .badges-right {
+      justify-content: flex-start;
+    }
+
+    .star-badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--star-bg);
+      color: var(--star-text);
+      border: 1px solid var(--star-border);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .star-badge.unknown {
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+
+    .year-badge {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--year-bg);
+      color: var(--year-text);
+    }
+
+    .repo-desc {
+      margin: 0 0 12px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+
+    .repo-grid.compact .repo-desc {
+      margin: 0;
+    }
+
+    .card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: auto;
+    }
+
+    .repo-grid.compact .card-footer {
+      margin-top: 0;
+      min-width: 190px;
+      justify-content: flex-end;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .cat-pill {
+      font-size: 0.71rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 56px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    footer {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px 20px 44px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" id="top">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-icon" aria-hidden="true">3D</span>
+        <span id="brand-name">AI 3D Modeling</span>
+      </a>
+      <div class="header-actions">
+        <a id="github-link" class="btn" href="https://github.com/12wfhe/awesome-Ai-3D-modeling-Repo">GitHub</a>
+        <button id="refresh-stars" class="btn" type="button">↻ Refresh Stars</button>
+        <button id="lang-toggle" class="btn primary" type="button" lang="zh-CN">简体中文</button>
+        <button id="theme-toggle" class="btn" type="button">☾ Dark</button>
+      </div>
+    </div>
+    <div id="sync-status" class="sync-status" aria-live="polite"></div>
+  </header>
+
+  <main class="container">
+    <section class="intro" aria-labelledby="app-title">
+      <h1 id="app-title">Awesome AI 3D Modeling</h1>
+      <p id="app-subtitle">Find tools for AI-assisted 3D modeling, parametric CAD, 3D generation, and scene reconstruction.</p>
+    </section>
+
+    <noscript>
+      <p>Enable JavaScript to search and filter the directory. You can also <a href="https://github.com/12wfhe/awesome-Ai-3D-modeling-Repo#contents">browse the English list on GitHub</a>.</p>
+    </noscript>
+
+    <section class="summary-grid">
+      <div class="panel">
+        <h2 class="panel-title" id="stats-heading">Directory Snapshot</h2>
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-value" id="stat-total">0</div>
+            <div class="stat-label" id="stat-total-label">Total Repos</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="stat-visible" aria-describedby="stat-visible-label" aria-live="polite">0</div>
+            <div class="stat-label" id="stat-visible-label">Showing</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value stars-accent" id="stat-stars">0</div>
+            <div class="stat-label" id="stat-stars-label">Visible Stars</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="stat-cats">0</div>
+            <div class="stat-label" id="stat-cats-label">Categories</div>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2 class="panel-title" id="guide-heading">Quick Selection Guide</h2>
+        <ul class="guide-list" id="guide-list"></ul>
+      </div>
+    </section>
+
+    <section class="controls" id="controls" aria-label="Filters and display controls">
+      <div class="controls-top">
+        <div class="search-wrap">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+          <input id="search-input" class="search-input" type="search" aria-label="Search projects" placeholder="Search projects, tags, or descriptions…" />
+        </div>
+
+        <div class="control-group">
+          <div class="segmented" id="group-options" role="group" aria-label="Group projects">
+            <button id="group-category" class="active" type="button">By Category</button>
+            <button id="group-year" type="button">By Year</button>
+            <button id="group-none" type="button">All Ranked</button>
+          </div>
+
+          <select id="sort-select" class="sort-select" aria-label="Sort Repositories">
+            <option value="stars-desc">★ Stars: High → Low</option>
+            <option value="stars-asc">★ Stars: Low → High</option>
+            <option value="year-desc">Year: Newest First</option>
+            <option value="year-asc">Year: Oldest First</option>
+            <option value="name-asc">Name: A → Z</option>
+          </select>
+
+          <div class="segmented" id="view-options" role="group" aria-label="Project layout">
+            <button id="view-grid" class="active" type="button">Cards</button>
+            <button id="view-list" type="button">List</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-row-split">
+        <div class="control-group">
+          <span class="filter-label" id="label-stars-filter">Stars:</span>
+          <div class="chips" id="stars-chips"></div>
+        </div>
+
+        <div class="control-group">
+          <span class="filter-label" id="label-year-filter">Year:</span>
+          <div class="chips" id="year-chips"></div>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="filter-label" id="label-cat-filter">Category:</span>
+        <div class="chips" id="category-chips"></div>
+      </div>
+    </section>
+
+    <div id="repo-container"></div>
+  </main>
+
+  <footer>
+    <span id="footer-left">Project links open in a new tab.</span>
+    <span id="footer-right">Star counts start with a snapshot. Refresh Stars checks matching GitHub projects for updates.</span>
+  </footer>
+
+  <script id="catalog-data" type="application/json">
+{
+  "categories": [
+    {
+      "id": "headless-engines",
+      "en": "Headless 3D engines",
+      "zh": "Agent 原生无头 3D 建模引擎（CLI / MCP）",
+      "desc_en": "Scriptable geometry engines and command-line or MCP tools for AI agents.",
+      "desc_zh": "专为 AI Agent 设计的轻量无头引擎与脚本语言，通过命令行或 MCP 协议快速编译几何并进行自动化拓扑检查，无需启动重型图形软件。"
+    },
+    {
+      "id": "agentic-cad",
+      "en": "Agentic CAD and text-to-CAD",
+      "zh": "AI 参数化 CAD 与精确工程设计",
+      "desc_en": "Parametric modeling, text-to-CAD tools, and engineering workflows.",
+      "desc_zh": "面向机械零件、产品原型与工程制造的精确参数化建模与 Text-to-CAD 工具，输出可编辑代码及 STEP、STL、3MF、DXF 等工程格式。"
+    },
+    {
+      "id": "3d-generation",
+      "en": "3D generation",
+      "zh": "3D 生成模型（文生/图生/部件/世界生成）",
+      "desc_en": "Models that generate meshes, textures, parts, or 3D worlds from text, images, or sketches.",
+      "desc_zh": "开源神经 3D 生成基础模型，支持从文本、单图、草图或多模态条件直接合成 3D 网格、PBR 纹理、多部件结构化对象及 360° 可交互 3D 世界。"
+    },
+    {
+      "id": "3d-reconstruction",
+      "en": "3D reconstruction",
+      "zh": "3D 重建（3DGS / NeRF / SfM / 前馈视觉几何）",
+      "desc_en": "Gaussian splatting, NeRF, photogrammetry, structure from motion, and feed-forward geometry.",
+      "desc_zh": "经典与 AI 驱动的 3D 重建技术栈，涵盖 3D/2D Gaussian Splatting、NeRF、运动恢复结构（SfM/MVS）、摄影测量以及前馈单图/多图几何重建大模型。"
+    },
+    {
+      "id": "web-3d",
+      "en": "Web 3D",
+      "zh": "Web 3D（Three.js 与 WebGPU）",
+      "desc_en": "Tools and agent skills for browser-based 3D with Three.js or WebGPU.",
+      "desc_zh": "将参考图或提示词转为 Three.js / WebGPU 代码流水线与浏览器交互场景的开源工具和技能包。"
+    },
+    {
+      "id": "blender-ai",
+      "en": "Blender and AI",
+      "zh": "Blender × AI（MCP / 插件 / 技能包）",
+      "desc_en": "MCP servers, plugins, and agent skills for modeling, shading, rigging, and rendering in Blender.",
+      "desc_zh": "通过 MCP 服务、官方/社区插件及专项技能包，让大模型直接操控本地运行的 Blender 会话或后台脚本管线。"
+    },
+    {
+      "id": "dcc-game-engines",
+      "en": "Rhino, FreeCAD, and game engines",
+      "zh": "Rhino / FreeCAD / 游戏引擎 × AI",
+      "desc_en": "AI integrations for Rhino, Grasshopper, FreeCAD, Unity, and Godot.",
+      "desc_zh": "将 AI Agent 接入 Rhino/Grasshopper、FreeCAD、Unity 与 Godot 引擎的 MCP 桥接工具与插件。"
+    },
+    {
+      "id": "rigging-animation",
+      "en": "Rigging, animation, and part segmentation",
+      "zh": "自动绑骨、动画与部件分割",
+      "desc_en": "Tools to add skeletons, skin meshes, retarget motion, or split models into parts.",
+      "desc_zh": "为 AI 生成的 3D 资产自动补全骨架、蒙皮权重、运动驱动以及语义部件分解的后处理与统一框架。"
+    },
+    {
+      "id": "local-studios",
+      "en": "Local studios and ComfyUI",
+      "zh": "本地桌面工作室与 ComfyUI 节点套件",
+      "desc_en": "Desktop apps and ComfyUI extensions for local 3D generation, texturing, and rigging.",
+      "desc_zh": "将本地图生 3D、纹理烘焙与自动绑骨模型封装为开箱即用的跨平台客户端或 ComfyUI 节点生态。"
+    },
+    {
+      "id": "awesome-benchmarks",
+      "en": "Related lists and benchmarks",
+      "zh": "汇总导航与评测基准",
+      "desc_en": "Catalogs and benchmarks for exploring AI 3D projects, skills, and datasets.",
+      "desc_zh": "持续追踪 AI × 3D 开源生态的精选导航仓库、技能横评基准与学术评测代码库。"
+    }
+  ],
+  "projects": [
+    {
+      "name": "Sculta",
+      "slug": "wrong-nebula/sculta",
+      "url": "https://github.com/wrong-nebula/sculta",
+      "category": "headless-engines",
+      "year": 2026,
+      "stars": 36700,
+      "tags": [
+        "Rust",
+        "WASM",
+        "MCP",
+        "STEP/3MF/GLB"
+      ],
+      "desc_en": "Pure-Rust (~1.2–1.8 MB) headless 3D modeling engine and MCP server for AI agents. Uses the declarative Sculta-Pipe DSL with watertight B-Rep/polyhedral booleans, inline spatial assertions, and 20-format conversion (STEP, 3MF, GLB, SVG, DXF).",
+      "desc_zh": "纯 Rust 编写的无头 3D 建模引擎（原生约 1.2–1.8 MB），提供 CLI、WASM 与 MCP 接口。采用声明式 Sculta-Pipe 语言，强调水密流形、快速布尔运算、空间断言检查与 20 种 2D/3D 格式转换（STEP/3MF/GLB 等）。"
+    },
+    {
+      "name": "Bob",
+      "slug": "Bndrwe/bob",
+      "url": "https://github.com/Bndrwe/bob",
+      "category": "headless-engines",
+      "year": 2026,
+      "stars": 2800,
+      "tags": [
+        "Zero-Dep",
+        "Lighting/Render",
+        "Sculta-Pipe",
+        "GLB/Video"
+      ],
+      "desc_en": "Single-file (~1.16 MB, zero-dependency) modeling, lighting, and rendering engine for AI agents compatible with Sculta-Pipe. Returns watertightness, hole count, volume, and near-touch gap checks for self-correction, exporting meshes, PNGs, GIFs, and videos.",
+      "desc_zh": "面向 AI Agent 的单文件（约 1.16 MB、零依赖）3D 建模、灯光与渲染引擎，兼容 Sculta-Pipe。可返回封闭性、孔洞数、体积和近似接触间隙等几何诊断，支持 Agent 自主纠错并输出模型、图片与视频。"
+    },
+    {
+      "name": "Crucible",
+      "slug": "codepawl/crucible",
+      "url": "https://github.com/codepawl/crucible",
+      "category": "headless-engines",
+      "year": 2026,
+      "stars": 1200,
+      "tags": [
+        "WebGL2/WebGPU",
+        "MCP",
+        "Iterative"
+      ],
+      "desc_en": "Open WebGL2/WebGPU lightweight 3D modeling engine and MCP server tailored for AI agents, emphasizing an iterative inspect-before-edit workflow.",
+      "desc_zh": "开源 WebGL2/WebGPU 轻量 3D 引擎与 MCP 服务，专为 AI Agent 构建，强调“先检查、再修改”的迭代建模工作流。"
+    },
+    {
+      "name": "SimpleCADAPI",
+      "slug": "PhySpace/SimpleCADAPI",
+      "url": "https://github.com/PhySpace/SimpleCADAPI",
+      "category": "headless-engines",
+      "year": 2026,
+      "stars": 214,
+      "tags": [
+        "OpenCASCADE",
+        "Python/C++",
+        "Incremental"
+      ],
+      "desc_en": "Agent-native parametric CAD SDK built on native C++ OpenCASCADE (artifact of CADIR). Supports functional cell-based incremental recomputation, stable semantic geometry selectors, and low-token skill routing.",
+      "desc_zh": "面向大模型的原生参数化 CAD SDK，底层基于原生 C++ OpenCASCADE（CADIR 研究产物）。支持单元格级增量重算（改单个参数仅重算依赖部分）、稳定语义选择与低 Token 技能路由。"
+    },
+    {
+      "name": "Kiln (InstruktLabs)",
+      "slug": "instruktlabs/kiln",
+      "url": "https://github.com/instruktlabs/kiln",
+      "category": "headless-engines",
+      "year": 2026,
+      "stars": 377,
+      "tags": [
+        "TypeScript",
+        "MCP",
+        "GLB"
+      ],
+      "desc_en": "Local MIT-licensed MCP server, CLI, and SDK where agents write JavaScript geometry scripts, inspect multi-view renders and structural checks, preserve source revisions, and export GLB.",
+      "desc_zh": "MIT 开源本地 MCP 服务、CLI 与 SDK，让 Agent 编写 JavaScript 几何脚本，自动审阅多视角渲染与结构检查，保留可编辑源码版本并导出 GLB。"
+    },
+    {
+      "name": "KILN (Implicit DSL)",
+      "slug": "lukasgolino/KILN",
+      "url": "https://github.com/lukasgolino/KILN",
+      "category": "headless-engines",
+      "year": 2026,
+      "stars": 6,
+      "tags": [
+        "Implicit/SDF",
+        "DSL",
+        "Godot 4",
+        "Rigged"
+      ],
+      "desc_en": "Keyed Implicit Language & Notation—allows agents to blend clay-like implicit shapes as text to produce stylized, rigged, animated game assets, terrains, GLB files, and Godot 4 scenes without a GPU or Blender.",
+      "desc_zh": "基于隐式曲面混合的文本建模语言（Keyed Implicit Language & Notation），无需 GPU 或 Blender 即可生成风格化、带绑骨与动画的游戏资产、地形、GLB 与 Godot 4 场景。"
+    },
+    {
+      "name": "Kiln (.kx.js Voxel/Low-Poly)",
+      "slug": "uilianks/kiln",
+      "url": "https://github.com/uilianks/kiln",
+      "category": "headless-engines",
+      "year": 2026,
+      "stars": 102,
+      "tags": [
+        "Low-Poly",
+        "Voxel",
+        "JS DSL",
+        "GLB"
+      ],
+      "desc_en": "Code-driven low-poly and voxel game asset engine using a .kx.js DSL, outputting GLB models with lights, agent-readable 4-view previews, and a live browser viewer.",
+      "desc_zh": "使用 .kx.js DSL 编写低多边形与体素游戏资产的代码化引擎，支持带灯光 GLB 导出、面向 Agent 的四视图统计预览与实时查看器。"
+    },
+    {
+      "name": "Kiln (3D Printing Fleet MCP)",
+      "slug": "codeofaxel/Kiln",
+      "url": "https://github.com/codeofaxel/Kiln",
+      "category": "headless-engines",
+      "year": 2026,
+      "stars": 312,
+      "tags": [
+        "FDM 3D Printing",
+        "MCP",
+        "Slicing"
+      ],
+      "desc_en": "End-to-end FDM 3D printing MCP and CLI exposing tools to model, branch/merge versions, slice (OrcaSlicer, PrusaSlicer, Bambu Studio), and dispatch jobs to Bambu Lab, Prusa, Klipper, and OctoPrint fleets.",
+      "desc_zh": "面向 FDM 3D 打印全流程的 MCP 与 CLI 工具，支持建模、分支版本管理、调用 OrcaSlicer/PrusaSlicer/Bambu Studio 切片，并直接下发至拓竹、Prusa、Klipper 等打印机集群。"
+    },
+    {
+      "name": "text-to-cad",
+      "slug": "earthtojake/text-to-cad",
+      "url": "https://github.com/earthtojake/text-to-cad",
+      "category": "agentic-cad",
+      "year": 2026,
+      "stars": 29200,
+      "tags": [
+        "build123d",
+        "OpenCASCADE",
+        "CalculiX FEM",
+        "KiCad"
+      ],
+      "desc_en": "Full-featured agent plugin generating build123d/OpenCASCADE assemblies, implicit SDFs, and KiCad PCBs. Includes manufacturability checks, CalculiX stress analysis, dimensioned PDF drawings, URDF/MJCF robotics export, and slicer integration.",
+      "desc_zh": "高星物理产品设计插件，让 AI Agent 用 build123d 和 OpenCASCADE 编写可制造零件、隐式曲面与 KiCad 电路板，内置可制造性检查、CalculiX 应力仿真、标注工程图 PDF 及切片直连。"
+    },
+    {
+      "name": "CADAM",
+      "slug": "Adam-CAD/CADAM",
+      "url": "https://github.com/Adam-CAD/CADAM",
+      "category": "agentic-cad",
+      "year": 2025,
+      "stars": 5500,
+      "tags": [
+        "OpenSCAD WASM",
+        "Web App",
+        "STL/SCAD/DXF"
+      ],
+      "desc_en": "Open-source browser-based Text-to-CAD web app powered by OpenSCAD WebAssembly and BOSL2. Accepts natural language and reference images, auto-extracts interactive dimension sliders, and exports STL, SCAD, and DXF.",
+      "desc_zh": "基于 OpenSCAD WebAssembly 的开源浏览器端 Text-to-CAD 应用，支持自然语言和参考图输入，自动提取交互式参数滑块并导出 STL、SCAD 与 DXF。"
+    },
+    {
+      "name": "Text-to-CadQuery",
+      "slug": "Text-to-CadQuery/Text-to-CadQuery",
+      "url": "https://github.com/Text-to-CadQuery/Text-to-CadQuery",
+      "category": "agentic-cad",
+      "year": 2025,
+      "stars": null,
+      "tags": [
+        "CadQuery",
+        "Qwen2.5 SFT",
+        "Dataset",
+        "STEP"
+      ],
+      "desc_en": "Deterministic cad_vec-to-CadQuery pipeline, 175k-sample dataset, and fine-tuned LLM code translating text descriptions directly into readable, editable Python CadQuery scripts and STEP solids.",
+      "desc_zh": "直接从文本生成 CadQuery 代码的研究与训练仓库，提供 17.5 万条可执行脚本数据集及微调模型，输出可读可编辑的 Python CAD 脚本并导出 STEP。"
+    },
+    {
+      "name": "ProCAD",
+      "slug": "BoYuanVisionary/Pro-CAD",
+      "url": "https://github.com/BoYuanVisionary/Pro-CAD",
+      "category": "agentic-cad",
+      "year": 2026,
+      "stars": 16,
+      "tags": [
+        "CadQuery",
+        "Multi-Agent",
+        "Clarifier"
+      ],
+      "desc_en": "Proactive two-agent Text-to-CAD system (Clarifier + Coder) that detects ambiguous or conflicting design specs and asks targeted clarifying questions before synthesizing executable CadQuery code.",
+      "desc_zh": "主动式双 Agent Text-to-CAD 框架（澄清器 + 编码器），在生成 CadQuery 代码前主动识别模糊或冲突的规格需求并发起提问，显著提升生成鲁棒性。"
+    },
+    {
+      "name": "AgentCAD (jdilla1277)",
+      "slug": "jdilla1277/agentcad",
+      "url": "https://github.com/jdilla1277/agentcad",
+      "category": "agentic-cad",
+      "year": 2026,
+      "stars": 259,
+      "tags": [
+        "build123d",
+        "CadQuery",
+        "MCP",
+        "Apache-2.0"
+      ],
+      "desc_en": "CLI and MCP server enforcing a disciplined Inspect → Specify → Build → Validate → Deliver engineering workflow. Exports STEP/STL/GLB/OBJ, renders multi-view PNGs, measures features, and diffs versions.",
+      "desc_zh": "支持 build123d 与 CadQuery 的 CLI/MCP 服务，强制执行“检查→规格→建模→验证→交付”工程流程，支持 STEP/STL/GLB 导出、多视图渲染、尺寸测量与版本对比。"
+    },
+    {
+      "name": "AgentCAD (n3r)",
+      "slug": "n3r/AgentCAD",
+      "url": "https://github.com/n3r/AgentCAD",
+      "category": "agentic-cad",
+      "year": 2026,
+      "stars": 13,
+      "tags": [
+        "OpenCASCADE",
+        "COTS Library",
+        "FEM",
+        "Git-CAD"
+      ],
+      "desc_en": "Browser UI + agentic CAD workbench with built-in COTS parts (ISO fasteners, DIN bearings, 2020/3030 extrusions), 30 engineering material specs, assembly mates, semantic git branching, DXF/SVG drawings, and linear-static FEM.",
+      "desc_zh": "带浏览器界面的 Agent CAD 系统，内置 ISO/DIN 标准件与型材库、30 种工程材料、装配约束、语义化 Git 分支合并、DXF/SVG 工程图及线性静力学有限元分析。"
+    },
+    {
+      "name": "AgentCAD (2D DXF/DWG)",
+      "slug": "lizaixi01/AgentCAD",
+      "url": "https://github.com/lizaixi01/AgentCAD",
+      "category": "agentic-cad",
+      "year": 2026,
+      "stars": 48,
+      "tags": [
+        "ezdxf",
+        "2D Drawings",
+        "MCP",
+        "MIT"
+      ],
+      "desc_en": "Specialized 2D engineering drawing agent runtime built on ezdxf with 71 typed MCP operations, checkpoints, diffs, independent validation, and a live viewer for STEP/FCStd/STL workspace files.",
+      "desc_zh": "专注 2D 工程制图（DXF/DWG）的 MCP 引擎，基于 ezdxf 提供 71 个强类型操作、检查点回滚、差异对比与独立校验，并内置 STEP/STL 实时预览。"
+    },
+    {
+      "name": "OpenCADHarness",
+      "slug": "Ericcsr/AgentCAD",
+      "url": "https://github.com/Ericcsr/AgentCAD",
+      "category": "agentic-cad",
+      "year": 2026,
+      "stars": 18,
+      "tags": [
+        "CadQuery",
+        "Multi-Agent",
+        "URDF",
+        "VTK"
+      ],
+      "desc_en": "Multi-agent natural-language-to-CadQuery pipeline (architect + per-part designers) with Tk/VTK studio, STEP/STL/URDF export, and compile-time collision and weld-contact verification.",
+      "desc_zh": "多 Agent 协同的自然语言转 CadQuery 流水线（架构师+零件设计师），支持 STEP/STL/URDF 导出以及编译期干涉碰撞与焊缝接触检查。"
+    },
+    {
+      "name": "AgentCAD (FreeCAD Rust MCP)",
+      "slug": "Getopir/AgentCAD",
+      "url": "https://github.com/Getopir/AgentCAD",
+      "category": "agentic-cad",
+      "year": 2026,
+      "stars": null,
+      "tags": [
+        "FreeCAD",
+        "Rust MCP",
+        "CAD-IR"
+      ],
+      "desc_en": "Agent-oriented CAD platform orchestrating headless and GUI FreeCAD workers through a Rust MCP gateway and intermediate representation (CAD-IR).",
+      "desc_zh": "面向 Agent 的独立 CAD 平台，通过 Rust MCP 网关与中间表示（CAD-IR）调度无头或图形化 FreeCAD 工作节点。"
+    },
+    {
+      "name": "OpenSCAD-MCP-Server",
+      "slug": "jhacksman/OpenSCAD-MCP-Server",
+      "url": "https://github.com/jhacksman/OpenSCAD-MCP-Server",
+      "category": "agentic-cad",
+      "year": 2025,
+      "stars": 229,
+      "tags": [
+        "OpenSCAD",
+        "MCP",
+        "Docker",
+        "STL/3MF"
+      ],
+      "desc_en": "Headless MIT-licensed MCP server (stdio, HTTP, Docker, no GPU needed) that compiles OpenSCAD scripts, returns visual PNG previews, and exports .scad, .stl, .csg, and .3mf files.",
+      "desc_zh": "无头 OpenSCAD MCP 服务器（MIT 协议，支持 stdio/HTTP/Docker，无需 GPU），可编译 SCAD 代码、返回 PNG 视觉预览并导出 STL、CSG 与 3MF。"
+    },
+    {
+      "name": "build123d-mcp",
+      "slug": "pzfreo/build123d-mcp",
+      "url": "https://github.com/pzfreo/build123d-mcp",
+      "category": "agentic-cad",
+      "year": 2025,
+      "stars": 205,
+      "tags": [
+        "build123d",
+        "MCP",
+        "STEP",
+        "Low-Cost"
+      ],
+      "desc_en": "Minimalist MCP server outputting clean Python build123d scripts and industry-standard STEP files; benchmarked as the most token-efficient CAD MCP in awesome-3d-skills tests.",
+      "desc_zh": "极简 build123d MCP 服务，直接生成 Python build123d 脚本与标准 STEP 文件，在 awesome-3d-skills 横评中取得最低单次建模成本。"
+    },
+    {
+      "name": "Text2CAD",
+      "slug": "SadilKhan/Text2CAD",
+      "url": "https://github.com/SadilKhan/Text2CAD",
+      "category": "agentic-cad",
+      "year": 2024,
+      "stars": 509,
+      "tags": [
+        "NeurIPS 2024",
+        "Benchmark",
+        "Sequential CAD"
+      ],
+      "desc_en": "Foundational NeurIPS 2024 research benchmark, dataset, and transformer framework for generating sequential parametric CAD models from beginner-to-expert text prompts.",
+      "desc_zh": "NeurIPS 2024 文本到 CAD 领域代表性研究基准、数据集与代码库，涵盖从入门到专家级描述的序列参数化 CAD 生成与评测方法。"
+    },
+    {
+      "name": "Hunyuan3D-2",
+      "slug": "Tencent-Hunyuan/Hunyuan3D-2",
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2",
+      "category": "3d-generation",
+      "year": 2025,
+      "stars": 16100,
+      "tags": [
+        "Multi-View",
+        "2mini Low-VRAM",
+        "Blender Addon"
+      ],
+      "desc_en": "Tencent's widely adopted 3D diffusion ecosystem (~16.1k stars, Jan 2025) featuring decoupled shape/texture models, multi-view inputs, lightweight 2mini variants (6 GB VRAM), local API server, and Blender add-on.",
+      "desc_zh": "腾讯高星开源 3D 扩散生态（16.1k Stars，2025 年 1 月），包含形状/贴图解耦生成、多视图支持、低显存 2mini 轻量版、本地 API 服务及 Blender 插件。"
+    },
+    {
+      "name": "TRELLIS (v1)",
+      "slug": "microsoft/TRELLIS",
+      "url": "https://github.com/microsoft/TRELLIS",
+      "category": "3d-generation",
+      "year": 2024,
+      "stars": 14700,
+      "tags": [
+        "SLAT",
+        "Text/Image→3D",
+        "3DGS/NeRF/Mesh",
+        "MIT"
+      ],
+      "desc_en": "CVPR 2025 Spotlight structured 3D latent model from Microsoft (~14.7k stars). Supports both text and image prompts and decodes into meshes, 3D Gaussian Splats, or Radiance Fields.",
+      "desc_zh": "微软 CVPR 2025 Spotlight 结构化 3D 潜空间模型（约 14.7k Stars），同时支持文生/图生 3D，并可灵活解码为网格、3DGS 与神经辐射场。"
+    },
+    {
+      "name": "TRELLIS.2",
+      "slug": "microsoft/TRELLIS.2",
+      "url": "https://github.com/microsoft/TRELLIS.2",
+      "category": "3d-generation",
+      "year": 2025,
+      "stars": 13900,
+      "tags": [
+        "4B O-Voxel",
+        "Full PBR",
+        "MIT",
+        "1536³"
+      ],
+      "desc_en": "Microsoft's 4B-parameter O-Voxel image-to-3D foundation model (Dec 2025, MIT). Handles arbitrary/open topology and generates full PBR materials (base color, roughness, metallic, opacity) up to 1536³ resolution.",
+      "desc_zh": "微软 40 亿参数 O-Voxel 稀疏体素图生 3D 基础模型（2025 年 12 月，MIT 开源），支持任意/开放拓扑结构与最高 1536³ 分辨率的全套 PBR 材质生成。"
+    },
+    {
+      "name": "SAM 3D Objects",
+      "slug": "facebookresearch/sam-3d-objects",
+      "url": "https://github.com/facebookresearch/sam-3d-objects",
+      "category": "3d-generation",
+      "year": 2025,
+      "stars": 7900,
+      "tags": [
+        "Meta AI",
+        "Multi-Object",
+        "Natural Images",
+        "Layout"
+      ],
+      "desc_en": "Meta's promptable single- or multi-object 3D generator (Nov 2025) turning masked objects in cluttered real-world scenes into posed, textured 3D meshes and splats with scene-aligned layout optimization.",
+      "desc_zh": "Meta 开源的提示式单/多物体 3D 生成模型（2025 年 11 月），可将复杂真实照片中的掩码物体直接转为带位姿、纹理与场景布局对齐的 3D 模型或高斯泼溅。"
+    },
+    {
+      "name": "threestudio",
+      "slug": "threestudio-project/threestudio",
+      "url": "https://github.com/threestudio-project/threestudio",
+      "category": "3d-generation",
+      "year": 2023,
+      "stars": 7100,
+      "tags": [
+        "Unified Framework",
+        "SDS/VSD",
+        "Text/Image→3D",
+        "Apache-2.0"
+      ],
+      "desc_en": "Classic unified PyTorch framework for 3D content creation from text, single images, and few-shot images—implementing DreamFusion, ProlificDreamer, Magic3D, MVDream, Fantasia3D, and Zero123.",
+      "desc_zh": "经典开源 3D 生成统一研究框架，支持文本、单图与少样本 3D 创作，集成 DreamFusion、ProlificDreamer、Magic3D、MVDream、Fantasia3D 与 Zero123 等主流方法。"
+    },
+    {
+      "name": "Hunyuan3D-2.1",
+      "slug": "Tencent-Hunyuan/Hunyuan3D-2.1",
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1",
+      "category": "3d-generation",
+      "year": 2025,
+      "stars": 4800,
+      "tags": [
+        "PBR Pipeline",
+        "Open Training",
+        "3.3B+2B"
+      ],
+      "desc_en": "Tencent's fully open-weight and open-training-code image-to-3D release (Jun 2025), pairing Hunyuan3D-Shape (3.3B) with physics-grounded Hunyuan3D-Paint (2B) for photorealistic PBR assets.",
+      "desc_zh": "腾讯全开源权重与训练代码的图生 3D 框架（2025 年 6 月），由 3.3B 几何模型与 2B 物理材质绘制模型组成，主打生产级 PBR 纹理质量。"
+    },
+    {
+      "name": "HunyuanWorld-1.0",
+      "slug": "Tencent-Hunyuan/HunyuanWorld-1.0",
+      "url": "https://github.com/Tencent-Hunyuan/HunyuanWorld-1.0",
+      "category": "3d-generation",
+      "year": 2025,
+      "stars": 3000,
+      "tags": [
+        "3D World Model",
+        "360° Scene",
+        "Text/Image→World"
+      ],
+      "desc_en": "Tencent's open-source 3D world generation framework (Jul 2025) combining panoramic proxy synthesis, semantic layering, and hierarchical 3D meshing to create explorable 360° interactive 3D worlds.",
+      "desc_zh": "腾讯开源的 3D 世界生成模型（2025 年 7 月），结合全景代理生成、语义分层与层次化重建，从文字或单图生成可漫游、可交互的 360° 3D 场景世界。"
+    },
+    {
+      "name": "PartCrafter",
+      "slug": "wgsxm/PartCrafter",
+      "url": "https://github.com/wgsxm/PartCrafter",
+      "category": "3d-generation",
+      "year": 2025,
+      "stars": 2600,
+      "tags": [
+        "NeurIPS 2025",
+        "Compositional",
+        "Part-Level",
+        "8GB VRAM"
+      ],
+      "desc_en": "NeurIPS 2025 compositional latent diffusion transformer generating multiple distinct, editable 3D parts or full multi-object room scenes in one shot from a single RGB image (runs on 8 GB+ VRAM).",
+      "desc_zh": "NeurIPS 2025 组合式潜在扩散 3D 生成模型，仅凭单张 RGB 图像即可一次性生成多个独立可编辑部件或完整室内场景对象（8 GB 显存即可运行）。"
+    },
+    {
+      "name": "MeshAnything",
+      "slug": "buaacyw/MeshAnything",
+      "url": "https://github.com/buaacyw/MeshAnything",
+      "category": "3d-generation",
+      "year": 2024,
+      "stars": 2300,
+      "tags": [
+        "ICLR 2025",
+        "Artist Topology",
+        "Autoregressive",
+        "Retopo"
+      ],
+      "desc_en": "ICLR 2025 autoregressive transformer converting point clouds or dense meshes into clean, artist-created low-poly meshes with sharp edge flow (points to MeshAnythingV2 supporting up to 1,600 faces).",
+      "desc_zh": "ICLR 2025 自回归网格生成模型，将点云或稠密网格转为媲美人类美术师拓扑走线的整洁低模（提供升级版 MeshAnythingV2，支持多达 1600 面）。"
+    },
+    {
+      "name": "TripoSG",
+      "slug": "VAST-AI-Research/TripoSG",
+      "url": "https://github.com/VAST-AI-Research/TripoSG",
+      "category": "3d-generation",
+      "year": 2025,
+      "stars": 2100,
+      "tags": [
+        "1.5B Rectified Flow",
+        "Image/Scribble→3D",
+        "SDF"
+      ],
+      "desc_en": "VAST/Tripo's 1.5B-parameter rectified flow transformer trained on 2M Image-SDF pairs (Mar 2025), plus TripoSG-scribble for rapid scribble+prompt 3D shape prototyping.",
+      "desc_zh": "VAST（Tripo）开源的 15 亿参数整流流 3D 形状生成模型（2025 年 3 月），基于 200 万图文-SDF 数据训练，另含支持草图+提示词快速原型的 TripoSG-scribble。"
+    },
+    {
+      "name": "LGM (Large Multi-View Gaussian Model)",
+      "slug": "3DTopia/LGM",
+      "url": "https://github.com/3DTopia/LGM",
+      "category": "3d-generation",
+      "year": 2024,
+      "stars": 2100,
+      "tags": [
+        "ECCV 2024 Oral",
+        "3DGS Generation",
+        "Text/Image→3D",
+        "MIT"
+      ],
+      "desc_en": "ECCV 2024 Oral feed-forward U-Net generating high-resolution 3D Gaussians and textured meshes from text or single images in ~5 seconds by fusing multi-view diffusion outputs.",
+      "desc_zh": "ECCV 2024 Oral 高分辨率多视角高斯生成模型，结合多视角扩散可在约 5 秒内从文本或单图直接前馈生成 3D 高斯与带纹理网格（MIT 开源）。"
+    },
+    {
+      "name": "Roblox Cube",
+      "slug": "Roblox/cube",
+      "url": "https://github.com/Roblox/cube",
+      "category": "3d-generation",
+      "year": 2025,
+      "stars": 1400,
+      "tags": [
+        "Text-to-Shape",
+        "VQ-VAE",
+        "CubePart"
+      ],
+      "desc_en": "Roblox's open foundation model for 3D intelligence (launched Mar 2025, updated to v0.5 & CubePart). Combines a 3D shape tokenizer with an autoregressive text-to-shape generator trained on millions of 3D assets.",
+      "desc_zh": "Roblox 开源的 3D 智能基础模型（2025 年 3 月发布并迭代至 v0.5 及 CubePart），结合 3D 形状分词器与自回归文本生成，文本遵循度与多部件可控性持续提升。"
+    },
+    {
+      "name": "Direct3D-S2",
+      "slug": "DreamTechAI/Direct3D-S2",
+      "url": "https://github.com/DreamTechAI/Direct3D-S2",
+      "category": "3d-generation",
+      "year": 2025,
+      "stars": 1300,
+      "tags": [
+        "NeurIPS 2025",
+        "Spatial Sparse Attention",
+        "Gigascale"
+      ],
+      "desc_en": "NeurIPS 2025 gigascale 3D generation framework built on Spatial Sparse Attention (SSA), delivering major speedups over FlashAttention-2 for high-resolution 3D shape generation.",
+      "desc_zh": "NeurIPS 2025 超大规模 3D 生成框架，基于空间稀疏注意力机制（SSA），相比 FlashAttention-2 在高分辨率网格生成中实现显著加速。"
+    },
+    {
+      "name": "MIDI-3D",
+      "slug": "VAST-AI-Research/MIDI-3D",
+      "url": "https://github.com/VAST-AI-Research/MIDI-3D",
+      "category": "3d-generation",
+      "year": 2025,
+      "stars": 974,
+      "tags": [
+        "Multi-Instance",
+        "Scene Generation",
+        "Image→Scene"
+      ],
+      "desc_en": "Multi-instance 3D diffusion model from VAST AI Research that generates multiple interacting 3D objects simultaneously with coherent spatial relationships from a single scene image.",
+      "desc_zh": "VAST 开源的多实例 3D 场景扩散模型，可从单张场景图像同步生成多个空间位置协调、彼此独立的 3D 物体资产。"
+    },
+    {
+      "name": "Step1X-3D",
+      "slug": "stepfun-ai/Step1X-3D",
+      "url": "https://github.com/stepfun-ai/Step1X-3D",
+      "category": "3d-generation",
+      "year": 2025,
+      "stars": 919,
+      "tags": [
+        "Apache-2.0",
+        "Geometry+Texture",
+        "LoRA"
+      ],
+      "desc_en": "StepFun's Apache-2.0 open 3D asset generation suite (May 2025) releasing both geometry and texture synthesis inference and training code with LoRA fine-tuning support.",
+      "desc_zh": "阶跃星辰开源的 Apache-2.0 3D 生成套件（2025 年 5 月），完整公开几何与纹理合成的推理、训练代码及 LoRA 微调支持。"
+    },
+    {
+      "name": "TripoSF (SparseFlex)",
+      "slug": "VAST-AI-Research/TripoSF",
+      "url": "https://github.com/VAST-AI-Research/TripoSF",
+      "category": "3d-generation",
+      "year": 2025,
+      "stars": 792,
+      "tags": [
+        "ICCV 2025",
+        "1024³ Sparse Voxel",
+        "Open Surfaces"
+      ],
+      "desc_en": "ICCV 2025 SparseFlex sparse-voxel VAE enabling ultra-high-resolution (up to 1024³) 3D shape modeling with arbitrary topology, sharp edges, open surfaces (cloth/leaves), and complex interiors.",
+      "desc_zh": "ICCV 2025 稀疏体素 3D 形状建模框架（SparseFlex），支持高达 1024³ 分辨率、任意拓扑、开放曲面（布料/叶片）与复杂内部结构的高效表征。"
+    },
+    {
+      "name": "Hunyuan3D-Omni",
+      "slug": "Tencent-Hunyuan/Hunyuan3D-Omni",
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-Omni",
+      "category": "3d-generation",
+      "year": 2025,
+      "stars": 678,
+      "tags": [
+        "Controllable 3D",
+        "Pose/BBox/PointCloud",
+        "Voxel"
+      ],
+      "desc_en": "Unified controllable 3D generation framework extending Hunyuan3D-2.1 with multi-modal conditioning over 3D bounding boxes, human skeletal poses, point clouds, and voxel grids.",
+      "desc_zh": "基于 Hunyuan3D-2.1 的多模态可控 3D 生成框架，通过统一控制编码器支持 3D 包围盒、人体骨架姿态、点云与体素等精确条件引导。"
+    },
+    {
+      "name": "Hunyuan3D-Part",
+      "slug": "Tencent-Hunyuan/Hunyuan3D-Part",
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-Part",
+      "category": "3d-generation",
+      "year": 2025,
+      "stars": 576,
+      "tags": [
+        "P3-SAM",
+        "X-Part",
+        "Part Generation"
+      ],
+      "desc_en": "Two-stage 3D part segmentation and generation pipeline pairing P3-SAM part detection with X-Part to decompose scanned or AI-generated meshes into complete, editable semantic parts.",
+      "desc_zh": "腾讯混元 3D 部件分割与生成管线，结合 P3-SAM 语义部件检测与 X-Part 补全生成，将扫描或 AI 网格拆分为完整可编辑组件。"
+    },
+    {
+      "name": "DetailGen3D",
+      "slug": "VAST-AI-Research/DetailGen3D",
+      "url": "https://github.com/VAST-AI-Research/DetailGen3D",
+      "category": "3d-generation",
+      "year": 2025,
+      "stars": 137,
+      "tags": [
+        "3DV 2026",
+        "Geometry Refinement",
+        "Flow Matching"
+      ],
+      "desc_en": "3DV 2026 data-dependent flow refinement model that takes coarse meshes (from TripoSR, InstantMesh, etc.) plus a reference image and synthesizes crisp, high-frequency geometric surface details.",
+      "desc_zh": "3DV 2026 几何细节增强模型，基于数据依赖流匹配为粗模（如 TripoSR/InstantMesh 产物）结合参考图注入锐利高频几何细节。"
+    },
+    {
+      "name": "InstantMesh",
+      "slug": "TencentARC/InstantMesh",
+      "url": "https://github.com/TencentARC/InstantMesh",
+      "category": "3d-generation",
+      "year": 2024,
+      "stars": null,
+      "tags": [
+        "LRM",
+        "Zero123++",
+        "Image→Mesh",
+        "Apache-2.0"
+      ],
+      "desc_en": "Popular feed-forward single-image 3D mesh generator from Tencent ARC combining Zero123++ multi-view diffusion with a sparse-view Large Reconstruction Model (LRM) and FlexiCubes meshing.",
+      "desc_zh": "腾讯 ARC 开源的高效单图 3D 网格生成框架，将 Zero123++ 多视角扩散与稀疏视角大重建模型（LRM）及 FlexiCubes 结合，快速输出带贴图网格。"
+    },
+    {
+      "name": "Hi3DGen (Stable3DGen)",
+      "slug": "Stable-X/Hi3DGen",
+      "url": "https://github.com/Stable-X/Hi3DGen",
+      "category": "3d-generation",
+      "year": 2025,
+      "stars": null,
+      "tags": [
+        "Normal Bridging",
+        "High-Detail Geometry",
+        "MIT"
+      ],
+      "desc_en": "High-fidelity image-to-3D geometry generator using normal-map bridging, refactored to eliminate NVIDIA-only dependencies (kaolin/nvdiffrast/flexicubes) for clean commercial MIT deployment.",
+      "desc_zh": "通过法线桥接实现高细节几何生成的图生 3D 模型，经重构移除了 NVIDIA 专属底层依赖，便于商用与跨环境部署（MIT 协议）。"
+    },
+    {
+      "name": "TripoSplat",
+      "slug": "VAST-AI-Research/TripoSplat",
+      "url": "https://github.com/VAST-AI-Research/TripoSplat",
+      "category": "3d-generation",
+      "year": 2026,
+      "stars": null,
+      "tags": [
+        "SIGGRAPH 2026",
+        "Image→3DGS",
+        "Splat Budget",
+        "ComfyUI"
+      ],
+      "desc_en": "SIGGRAPH 2026 single-image-to-3D Gaussian Splatting generator by Tripo AI with learned density control and a user-controllable splat budget for game and AR/VR pipelines.",
+      "desc_zh": "SIGGRAPH 2026 单图直出 3D Gaussian Splatting 生成模型，具备可学习密度控制与自定义高斯点数量预算，适配游戏、AR/VR 与 ComfyUI。"
+    },
+    {
+      "name": "3D Gaussian Splatting (Official)",
+      "slug": "graphdeco-inria/gaussian-splatting",
+      "url": "https://github.com/graphdeco-inria/gaussian-splatting",
+      "category": "3d-reconstruction",
+      "year": 2023,
+      "stars": 24800,
+      "tags": [
+        "SIGGRAPH 2023",
+        "3DGS Reference",
+        "Real-Time",
+        "CUDA"
+      ],
+      "desc_en": "The landmark SIGGRAPH 2023 reference implementation from Inria for 3D Gaussian Splatting—reconstructing real-time photorealistic radiance fields directly from COLMAP SfM camera sets.",
+      "desc_zh": "Inria 开源的 SIGGRAPH 2023 里程碑式 3D Gaussian Splatting 官方实现，直接基于 COLMAP 稀疏重建结果优化并实时渲染照片级 3D 辐射场。"
+    },
+    {
+      "name": "Instant-NGP",
+      "slug": "NVlabs/instant-ngp",
+      "url": "https://github.com/NVlabs/instant-ngp",
+      "category": "3d-reconstruction",
+      "year": 2022,
+      "stars": 17600,
+      "tags": [
+        "SIGGRAPH 2022",
+        "NeRF/SDF",
+        "Hash Encoding",
+        "CUDA"
+      ],
+      "desc_en": "NVIDIA's lightning-fast neural graphics primitives engine training NeRF and neural SDF 3D reconstructions in seconds using multiresolution hash encoding (tiny-cuda-nn), complete with interactive GUI and mesh export.",
+      "desc_zh": "NVIDIA 开源的超高速神经图形原语引擎，依托多分辨率哈希编码在数秒内完成 NeRF 与神经 SDF 3D 重建，内置实时交互界面与网格导出。"
+    },
+    {
+      "name": "VGGT",
+      "slug": "facebookresearch/vggt",
+      "url": "https://github.com/facebookresearch/vggt",
+      "category": "3d-reconstruction",
+      "year": 2025,
+      "stars": 14800,
+      "tags": [
+        "CVPR 2025 Best Paper",
+        "Feed-Forward",
+        "1–100s Views",
+        "VGGT-Omega"
+      ],
+      "desc_en": "CVPR 2025 Best Paper Award Visual Geometry Grounded Transformer from Meta/Oxford. Directly infers camera intrinsics/extrinsics, depth, point maps, and 3D point tracks from 1 to hundreds of views in under 1 second.",
+      "desc_zh": "CVPR 2025 最佳论文奖得主（Visual Geometry Grounded Transformer），可在 1 秒内从单张、少量或数百张图像前馈推理相机内外参、深度、点图与 3D 轨迹（2026 年升级 VGGT-Omega）。"
+    },
+    {
+      "name": "COLMAP",
+      "slug": "colmap/colmap",
+      "url": "https://github.com/colmap/colmap",
+      "category": "3d-reconstruction",
+      "year": 2016,
+      "stars": 14000,
+      "tags": [
+        "SfM / MVS",
+        "C++ / PyCOLMAP",
+        "Industry Standard",
+        "BSD"
+      ],
+      "desc_en": "The gold-standard open-source Structure-from-Motion (SfM) and Multi-View Stereo (MVS) reconstruction pipeline—now also integrating GLOMAP global SfM, PyCOLMAP Python bindings, and CUDA/ROCm acceleration.",
+      "desc_zh": "工业级通用运动恢复结构（SfM）与多视角立体视觉（MVS）重建标杆开源软件，现已内置 GLOMAP 全局 SfM、PyCOLMAP Python 绑定及 CUDA/ROCm 加速。"
+    },
+    {
+      "name": "Nerfstudio",
+      "slug": "nerfstudio-project/nerfstudio",
+      "url": "https://github.com/nerfstudio-project/nerfstudio",
+      "category": "3d-reconstruction",
+      "year": 2022,
+      "stars": 12400,
+      "tags": [
+        "NeRF + 3DGS",
+        "Splatfacto",
+        "Modular PyTorch",
+        "Apache-2.0"
+      ],
+      "desc_en": "Modular, collaboration-friendly PyTorch studio unifying NeRF (nerfacto), 3D Gaussian Splatting (splatfacto), live web viewer, camera-path video rendering, and point-cloud/mesh export.",
+      "desc_zh": "模块化 PyTorch 神经重建工作室，统一支持 NeRF（nerfacto）与 3DGS（splatfacto）训练、实时浏览器可视化、相机路径渲染以及点云/网格导出。"
+    },
+    {
+      "name": "TripoSR",
+      "slug": "VAST-AI-Research/TripoSR",
+      "url": "https://github.com/VAST-AI-Research/TripoSR",
+      "category": "3d-reconstruction",
+      "year": 2024,
+      "stars": 7800,
+      "tags": [
+        "Single-Image LRM",
+        "Sub-Second",
+        "6GB VRAM / CPU",
+        "MIT"
+      ],
+      "desc_en": "Fast feed-forward single-image 3D object reconstruction model by VAST & Stability AI (Mar 2024, MIT). Reconstructs textured meshes in under 1 second on GPU with low VRAM (~6 GB) and CPU fallback.",
+      "desc_zh": "VAST 与 Stability AI 联合开源的经典前馈单图 3D 重建模型（2024 年 3 月，MIT），支持亚秒级重建、低显存（约 6 GB）及 CPU 回退。"
+    },
+    {
+      "name": "DUSt3R",
+      "slug": "naver/dust3r",
+      "url": "https://github.com/naver/dust3r",
+      "category": "3d-reconstruction",
+      "year": 2024,
+      "stars": 7100,
+      "tags": [
+        "CVPR 2024",
+        "Dense Pointmaps",
+        "Pose-Free",
+        "Naver Labs"
+      ],
+      "desc_en": "CVPR 2024 paradigm-shifting dense 3D reconstruction model from Naver Labs Europe that regresses aligned 3D pointmaps directly from uncalibrated, unposed RGB image pairs without classical SfM.",
+      "desc_zh": "Naver Labs CVPR 2024 开创性稠密 3D 重建模型，无需相机标定与传统 SfM 流程，直接从无位姿图像对回归对齐的 3D 点图。"
+    },
+    {
+      "name": "gsplat",
+      "slug": "nerfstudio-project/gsplat",
+      "url": "https://github.com/nerfstudio-project/gsplat",
+      "category": "3d-reconstruction",
+      "year": 2023,
+      "stars": 6100,
+      "tags": [
+        "CUDA",
+        "3DGS",
+        "2DGS/3DGUT",
+        "Foundational"
+      ],
+      "desc_en": "Foundational open-source CUDA-accelerated 3D Gaussian Splatting rasterization library from the Nerfstudio ecosystem—up to 4x lower VRAM with 2DGS, 3DGUT, MCMC, and fast inference support.",
+      "desc_zh": "Nerfstudio 生态中极具影响力的 CUDA 加速 3D Gaussian Splatting 光栅化底层库，显存占用最高降低 4 倍，广泛用于 3DGS/2DGS/3DGUT 训练与实时渲染。"
+    },
+    {
+      "name": "Wonder3D / Wonder3D++",
+      "slug": "xxlong0/Wonder3D",
+      "url": "https://github.com/xxlong0/Wonder3D",
+      "category": "3d-reconstruction",
+      "year": 2023,
+      "stars": 5500,
+      "tags": [
+        "CVPR 2024 Highlight",
+        "Cross-Domain Diffusion",
+        "Normal Fusion"
+      ],
+      "desc_en": "Single-image-to-3D reconstruction using cross-domain diffusion to jointly synthesize consistent multi-view color images and normal maps before fast normal-fusion meshing.",
+      "desc_zh": "单图高保真 3D 网格重建代表作（CVPR 2024 Highlight），通过跨域扩散联合生成多视角彩色图与法线图，再经法线融合提取精细几何。"
+    },
+    {
+      "name": "MapAnything",
+      "slug": "facebookresearch/map-anything",
+      "url": "https://github.com/facebookresearch/map-anything",
+      "category": "3d-reconstruction",
+      "year": 2025,
+      "stars": 4200,
+      "tags": [
+        "Meta AI",
+        "Metric 3D",
+        "Unified Stack",
+        "Apache-2.0 Model"
+      ],
+      "desc_en": "Meta's universal feed-forward metric 3D reconstruction framework supporting flexible image + optional geometric inputs, COLMAP/GSplat export, and plug-and-play comparison across VGGT, DUSt3R, MASt3R, and Pi3-X.",
+      "desc_zh": "Meta 开源的通用前馈尺度（Metric）3D 重建框架，支持纯图或多模态几何条件输入、COLMAP/GSplat 导出，并统一兼容 VGGT、DUSt3R、MASt3R 与 Pi3-X。"
+    },
+    {
+      "name": "SuGaR",
+      "slug": "Anttwo/SuGaR",
+      "url": "https://github.com/Anttwo/SuGaR",
+      "category": "3d-reconstruction",
+      "year": 2024,
+      "stars": 3600,
+      "tags": [
+        "CVPR 2024",
+        "3DGS→Mesh",
+        "Surface-Aligned"
+      ],
+      "desc_en": "CVPR 2024 Surface-Aligned Gaussian Splatting regularizing 3D Gaussians onto scene surfaces to extract clean, editable, UV-textured triangle meshes directly from Gaussian Splatting captures.",
+      "desc_zh": "CVPR 2024 表面对齐高斯泼溅（SuGaR），通过表面正则化直接从 3DGS 场景中提取干净、可编辑且带纹理的三角网格。"
+    },
+    {
+      "name": "2D Gaussian Splatting (2DGS)",
+      "slug": "hbb1/2d-gaussian-splatting",
+      "url": "https://github.com/hbb1/2d-gaussian-splatting",
+      "category": "3d-reconstruction",
+      "year": 2024,
+      "stars": 3400,
+      "tags": [
+        "SIGGRAPH 2024",
+        "2D Surfels",
+        "TSDF Meshing"
+      ],
+      "desc_en": "SIGGRAPH 2024 geometrically accurate radiance field reconstruction replacing 3D ellipsoids with perspective-accurate 2D oriented disks (surfels) and bounded/unbounded TSDF mesh extraction.",
+      "desc_zh": "SIGGRAPH 2024 几何精确 2D 高斯泼溅（2DGS），采用透视精确的 2D 朝向圆盘（Surfel）替代 3D 椭球，大幅提升表面重建精度与 TSDF 网格提取质量。"
+    },
+    {
+      "name": "MASt3R",
+      "slug": "naver/mast3r",
+      "url": "https://github.com/naver/mast3r",
+      "category": "3d-reconstruction",
+      "year": 2024,
+      "stars": 2900,
+      "tags": [
+        "Metric 3D",
+        "Dense Matching",
+        "Naver Labs"
+      ],
+      "desc_en": "Matching And Stereo 3D Reconstruction by Naver Labs—grounding image matching in 3D via DUSt3R to produce metric-scale dense pointmaps, robust pixel correspondences, and wide-baseline camera poses.",
+      "desc_zh": "Naver Labs 在 DUSt3R 基础上推出的 3D 匹配与立体视觉重建模型，融合稠密特征匹配与尺度 3D 点图预测，在大基线视角下仍保持极高鲁棒性。"
+    },
+    {
+      "name": "3DGRUT",
+      "slug": "nv-tlabs/3dgrut",
+      "url": "https://github.com/nv-tlabs/3dgrut",
+      "category": "3d-reconstruction",
+      "year": 2025,
+      "stars": 2500,
+      "tags": [
+        "NVIDIA",
+        "Ray Tracing 3DGRT",
+        "3DGUT",
+        "USD/NuRec"
+      ],
+      "desc_en": "NVIDIA's ray-tracing (3DGRT, SIGGRAPH Asia '24) and hybrid rasterization (3DGUT, CVPR '25) Gaussian particle framework—supporting distorted cameras, Neural Harmonic Textures (v2.0), and USD/PLY/NuRec export.",
+      "desc_zh": "NVIDIA 开源的光线追踪（3DGRT）与混合光栅化（3DGUT）高斯粒子重建框架，支持复杂畸变相机、物理 ISP、神经谐波纹理（2026 v2.0）以及 USD/NuRec 导出。"
+    },
+    {
+      "name": "GLOMAP",
+      "slug": "colmap/glomap",
+      "url": "https://github.com/colmap/glomap",
+      "category": "3d-reconstruction",
+      "year": 2024,
+      "stars": 2342,
+      "tags": [
+        "ECCV 2024",
+        "Global SfM",
+        "Fast COLMAP"
+      ],
+      "desc_en": "ECCV 2024 Global Structure-from-Motion pipeline from the COLMAP authors achieving incremental-SfM accuracy at orders-of-magnitude higher speed (now integrated into COLMAP core; see also GLUEMAP).",
+      "desc_zh": "COLMAP 团队 ECCV 2024 全局 SfM 管道，在保持与增量 SfM 相当精度的同时实现数量级加速（现已合入 COLMAP 主线，后续演进为 GLUEMAP）。"
+    },
+    {
+      "name": "Stable Fast 3D (SF3D)",
+      "slug": "Stability-AI/stable-fast-3d",
+      "url": "https://github.com/Stability-AI/stable-fast-3d",
+      "category": "3d-reconstruction",
+      "year": 2024,
+      "stars": 2100,
+      "tags": [
+        "Single-Image",
+        "UV Unwrap",
+        "Delighting",
+        "PBR"
+      ],
+      "desc_en": "Stability AI's ultra-fast single-image 3D mesh reconstruction model (~0.5s) extending TripoSR with automatic UV unwrapping, illumination disentanglement (delighting), and predicted PBR material parameters.",
+      "desc_zh": "Stability AI 开源的高速单图 3D 网格重建模型（约 0.5 秒），在 TripoSR 速度基础上新增自动 UV 展开、光照解耦去高光与 PBR 材质属性预测。"
+    },
+    {
+      "name": "SPAR3D",
+      "slug": "Stability-AI/stable-point-aware-3d",
+      "url": "https://github.com/Stability-AI/stable-point-aware-3d",
+      "category": "3d-reconstruction",
+      "year": 2025,
+      "stars": 1100,
+      "tags": [
+        "Point-Aware",
+        "Editable Point Cloud",
+        "Single-Image"
+      ],
+      "desc_en": "Stability AI's two-stage Stable Point-Aware Reconstruction (Jan 2025) generating an editable 3D point cloud from a single image to resolve occluded backside geometry before fast mesh and material reconstruction.",
+      "desc_zh": "Stability AI 两阶段点云感知单图 3D 重建框架（2025 年 1 月），先生成可手工编辑的 3D 点云以修正背面遮挡缺失，再高质量重建网格与材质。"
+    },
+    {
+      "name": "GLUEMAP",
+      "slug": "colmap/gluemap",
+      "url": "https://github.com/colmap/gluemap",
+      "category": "3d-reconstruction",
+      "year": 2026,
+      "stars": 419,
+      "tags": [
+        "Global SfM",
+        "Feed-Forward Fusion",
+        "COLMAP Org"
+      ],
+      "desc_en": "Next-generation SfM framework from the COLMAP organization fusing classical global Structure-from-Motion optimization with modern feed-forward neural 3D reconstruction priors.",
+      "desc_zh": "COLMAP 官方组织推出的新一代全局 SfM 框架，将经典全局光束法平差与现代前馈 3D 重建神经网络先验有机结合。"
+    },
+    {
+      "name": "DeOcc-1-to-3",
+      "slug": "Quyans/DeOcc123",
+      "url": "https://github.com/Quyans/DeOcc123",
+      "category": "3d-reconstruction",
+      "year": 2025,
+      "stars": 40,
+      "tags": [
+        "AAAI 2025",
+        "De-Occlusion",
+        "Amodal 3D"
+      ],
+      "desc_en": "AAAI 2025 occlusion-aware single-image 3D reconstruction framework that first synthesizes six structure-consistent de-occluded views via self-supervised multi-view diffusion.",
+      "desc_zh": "AAAI 2025 面向真实遮挡场景的单图 3D 重建框架，先利用自监督多视角扩散完成去遮挡补全，再无缝衔接 3D 重建管线。"
+    },
+    {
+      "name": "π³ (Pi3 / Pi3X)",
+      "slug": "yyfz/Pi3",
+      "url": "https://github.com/yyfz/Pi3",
+      "category": "3d-reconstruction",
+      "year": 2025,
+      "stars": null,
+      "tags": [
+        "ICLR 2026",
+        "Permutation-Equivariant",
+        "Feed-Forward"
+      ],
+      "desc_en": "ICLR 2026 permutation-equivariant visual geometry model (upgraded to Pi3X in Dec 2025) reconstructing camera poses and dense point maps from unordered image sets or videos without needing a fixed reference frame.",
+      "desc_zh": "ICLR 2026 置换等变视觉几何重建大模型（2025 年底升级 Pi3X），摆脱固定参考帧限制，直接从无序图像集或视频恢复高精度相机位姿与稠密点图。"
+    },
+    {
+      "name": "LingBot-Map",
+      "slug": "Robbyant/lingbot-map",
+      "url": "https://github.com/Robbyant/lingbot-map",
+      "category": "3d-reconstruction",
+      "year": 2026,
+      "stars": null,
+      "tags": [
+        "ECCV 2026",
+        "Streaming 3D",
+        "Long Video",
+        "SLAM"
+      ],
+      "desc_en": "ECCV 2026 Best Paper Award candidate feed-forward Geometric Context Transformer for streaming 3D reconstruction across thousands of video frames using paged FlashInfer KV caches (with LingBot-Map 2.0).",
+      "desc_zh": "ECCV 2026 最佳论文候选作品，基于几何上下文 Transformer 与分页 KV Cache 实现数千帧超长视频流式 3D 重建与 Map2SLAM。"
+    },
+    {
+      "name": "HunyuanWorld-Mirror",
+      "slug": "Tencent-Hunyuan/HunyuanWorld-Mirror",
+      "url": "https://github.com/Tencent-Hunyuan/HunyuanWorld-Mirror",
+      "category": "3d-reconstruction",
+      "year": 2026,
+      "stars": null,
+      "tags": [
+        "ICML 2026",
+        "Universal 3D Recon",
+        "HunyuanWorld"
+      ],
+      "desc_en": "ICML 2026 fast universal 3D reconstruction foundation model from Tencent Hunyuan tackling versatile multi-view and scene-scale 3D geometry reconstruction tasks.",
+      "desc_zh": "腾讯混元 ICML 2026 通用快速 3D 重建基础模型，面向多样化多视角与场景级几何重建任务。"
+    },
+    {
+      "name": "Meshroom (AliceVision)",
+      "slug": "alicevision/Meshroom",
+      "url": "https://github.com/alicevision/Meshroom",
+      "category": "3d-reconstruction",
+      "year": 2018,
+      "stars": null,
+      "tags": [
+        "Photogrammetry",
+        "Node UI",
+        "RoMa/GSplat",
+        "MPL-2.0"
+      ],
+      "desc_en": "Open-source node-based photogrammetry and 3D reconstruction studio powered by AliceVision—now bundling AI segmentation, monocular depth, RoMa dense matching, and 3D Gaussian Splatting (MrGSplat) plugins.",
+      "desc_zh": "基于 AliceVision 的开源节点式摄影测量与 3D 重建软件，现已内置 AI 提示分割、单目深度估计、RoMa 稠密匹配以及 3DGS 重建插件。"
+    },
+    {
+      "name": "MCP for Blender",
+      "slug": "ahujasid/mcp-for-blender",
+      "url": "https://github.com/ahujasid/mcp-for-blender",
+      "category": "blender-ai",
+      "year": 2025,
+      "stars": 40500,
+      "tags": [
+        "Blender",
+        "MCP",
+        "PolyHaven",
+        "GPL-3.0"
+      ],
+      "desc_en": "The pioneering and most popular community Blender MCP plugin (~40.5k stars). Connects Claude, Codex, Cursor, or Gemini CLI directly to a live Blender session with Python execution, viewport screenshots, and PolyHaven/Sketchfab integration.",
+      "desc_zh": "最早且社区星标最高（40.5k）的 Blender MCP 插件，让 Claude、Codex、Cursor 等大模型直接操控运行中的 Blender，支持脚本执行、视口截图及 PolyHaven/Sketchfab 资产导入。"
+    },
+    {
+      "name": "Blender Lab MCP Server",
+      "slug": "blender.org/lab/mcp-server",
+      "url": "https://www.blender.org/lab/mcp-server/",
+      "category": "blender-ai",
+      "year": 2026,
+      "stars": null,
+      "isGithub": false,
+      "tags": [
+        "Official",
+        "Blender 5.1+",
+        "MCP"
+      ],
+      "desc_en": "Official Blender Foundation Lab MCP server (Blender 5.1+), powering the official Claude Blender connector with structured scene inspection, documentation lookup, debugging, and script authoring.",
+      "desc_zh": "Blender 官方推出的 Lab MCP 服务（需 Blender 5.1+），也是 Claude 官方 Blender 连接器背后的实现，侧重场景读取、文档检索、调试与规范脚本编写。"
+    },
+    {
+      "name": "arjun988/blender-skills",
+      "slug": "arjun988/blender-skills",
+      "url": "https://github.com/arjun988/blender-skills",
+      "category": "blender-ai",
+      "year": 2026,
+      "stars": 9200,
+      "tags": [
+        "94 Skills",
+        "Claude Code/Cursor",
+        "MCP"
+      ],
+      "desc_en": "Collection of 94 specialist Blender production skills spanning blockout to game-engine export, executed over Blender MCP inside Cursor, Claude Code, Kiro, and Codex.",
+      "desc_zh": "包含 94 个 Blender 专项生产技能包，覆盖白模搭建到游戏引擎导出全流程，通过 Blender MCP 在 Cursor、Claude Code、Codex 中调用。"
+    },
+    {
+      "name": "EL4CTEO/blender-skills",
+      "slug": "EL4CTEO/blender-skills",
+      "url": "https://github.com/EL4CTEO/blender-skills",
+      "category": "blender-ai",
+      "year": 2026,
+      "stars": 7200,
+      "tags": [
+        "28 Verified Skills",
+        "Blender 5.3",
+        "PBR/Rigging"
+      ],
+      "desc_en": "28 battle-tested Agent Skills verified in live Blender 5.3 workflows covering modeling, UVs, PBR texturing, baking, rigging, animation, rendering, and export.",
+      "desc_zh": "28 个在真实 Blender 5.3 环境中验证过的专业 Agent 技能，完整覆盖建模、UV、PBR 贴图、烘焙、绑骨、动画、渲染与导出。"
+    },
+    {
+      "name": "rust-blender-mcp",
+      "slug": "EL4CTEO/rust-blender-mcp",
+      "url": "https://github.com/EL4CTEO/rust-blender-mcp",
+      "category": "blender-ai",
+      "year": 2026,
+      "stars": 1700,
+      "tags": [
+        "Rust",
+        "MCP",
+        "Batch/Rollback",
+        "20x Faster"
+      ],
+      "desc_en": "High-performance Blender MCP server written in Rust exposing 21 typed tools with ~20x faster tool calls, batch execution, and transactional rollback support.",
+      "desc_zh": "纯 Rust 编写的高性能 Blender MCP 服务，提供 21 个强类型工具，调用速度大幅提升并支持批量执行与事务回滚。"
+    },
+    {
+      "name": "Blenderwright",
+      "slug": "HoldMyBeer-gg/blenderwright",
+      "url": "https://github.com/HoldMyBeer-gg/blenderwright",
+      "category": "blender-ai",
+      "year": 2026,
+      "stars": 260,
+      "tags": [
+        "Typed MCP",
+        "Safe Mode",
+        "Socket"
+      ],
+      "desc_en": "Safety-conscious Blender MCP server exposing structured typed tools over local sockets with arbitrary raw Python execution disabled by default.",
+      "desc_zh": "注重安全性的 Blender MCP 替代方案，通过本地 Socket 提供结构化强类型工具，默认禁用任意原始 Python 代码执行。"
+    },
+    {
+      "name": "MifBlender",
+      "slug": "mifsopo1/MifBlender",
+      "url": "https://github.com/mifsopo1/MifBlender",
+      "category": "blender-ai",
+      "year": 2026,
+      "stars": 397,
+      "tags": [
+        "741 Tools",
+        "Typed MCP",
+        "Blender"
+      ],
+      "desc_en": "Extensive Blender MCP server offering 741 typed tools over local sockets for fine-grained scene, mesh, modifier, shading, and animation control.",
+      "desc_zh": "功能覆盖极广的 Blender MCP 服务器，内置 741 个强类型工具，精细覆盖场景、网格、修改器、材质与动画操作。"
+    },
+    {
+      "name": "Scenario for Blender",
+      "slug": "scenario-labs/blender-plugin",
+      "url": "https://github.com/scenario-labs/blender-plugin",
+      "category": "blender-ai",
+      "year": 2026,
+      "stars": 2000,
+      "tags": [
+        "Blender 5.0+",
+        "In-Viewport AI",
+        "MCP"
+      ],
+      "desc_en": "GPL-3.0 Blender 5.0+ extension pairing in-viewport AI image, video, 3D mesh, and PBR texture generation with a built-in local MCP server for agents.",
+      "desc_zh": "Blender 5.0+ 开源扩展，将视口内 AI 生图、生视频、3D 网格与 PBR 材质生成同本地 Agent MCP 服务结合在一起。"
+    },
+    {
+      "name": "blender-kiln",
+      "slug": "elithril/blender-kiln",
+      "url": "https://github.com/elithril/blender-kiln",
+      "category": "blender-ai",
+      "year": 2026,
+      "stars": 287,
+      "tags": [
+        "Agent Skill",
+        "Object Modeling",
+        "Blender"
+      ],
+      "desc_en": "Focused agent skill pack guiding LLMs to build clean, well-proportioned Blender object geometry without messy topology.",
+      "desc_zh": "面向精准物体建模的 Blender Agent 技能包，规范大模型生成结构清晰、拓扑整洁的 3D 资产。"
+    },
+    {
+      "name": "cc-blender-skill",
+      "slug": "RobLe3/cc-blender-skill",
+      "url": "https://github.com/RobLe3/cc-blender-skill",
+      "category": "blender-ai",
+      "year": 2026,
+      "stars": 262,
+      "tags": [
+        "Claude Code",
+        "Lighting/Render",
+        "Skill"
+      ],
+      "desc_en": "Multi-stage Claude Code Blender skill structuring modeling, procedural PBR materials, lighting composition, and look-dev rendering passes.",
+      "desc_zh": "专为 Claude Code 设计的多阶段 Blender 技能包，系统化编排建模、材质、布光与渲染流程。"
+    },
+    {
+      "name": "blender-game-skills",
+      "slug": "majidmanzarpour/blender-game-skills",
+      "url": "https://github.com/majidmanzarpour/blender-game-skills",
+      "category": "blender-ai",
+      "year": 2026,
+      "stars": 315,
+      "tags": [
+        "Game Assets",
+        "Rigging",
+        "Blender Skill"
+      ],
+      "desc_en": "Agent skill suite driving Blender from concept art to game-ready rigged, textured, and exported assets.",
+      "desc_zh": "面向游戏开发的 Blender Agent 技能套件，覆盖从概念设计到贴图、绑骨与游戏引擎导出的完整链路。"
+    },
+    {
+      "name": "RhinoMCP",
+      "slug": "jingcheng-chen/rhinomcp",
+      "url": "https://github.com/jingcheng-chen/rhinomcp",
+      "category": "dcc-game-engines",
+      "year": 2025,
+      "stars": 1263,
+      "tags": [
+        "Rhino 8",
+        "Grasshopper",
+        "MCP",
+        "C#/Python"
+      ],
+      "desc_en": "Connects Rhino 8 (.NET 8 on Windows/macOS) and Grasshopper to AI agents via MCP with 70+ tools for NURBS geometry, Grasshopper definitions, viewport capture, and Python/C# scripting.",
+      "desc_zh": "将 Rhino 8（Windows/macOS）与 Grasshopper 接入 AI Agent 的 MCP 桥接工具，提供 70+ 几何与 Grasshopper 工具，支持视口截图以及 Python/C# 脚本执行。"
+    },
+    {
+      "name": "FreeCAD MCP",
+      "slug": "neka-nat/freecad-mcp",
+      "url": "https://github.com/neka-nat/freecad-mcp",
+      "category": "dcc-game-engines",
+      "year": 2025,
+      "stars": 3570,
+      "tags": [
+        "FreeCAD",
+        "MCP",
+        "Parametric",
+        "MIT"
+      ],
+      "desc_en": "Popular MIT-licensed MCP server (~3.6k stars) enabling AI agents to create and edit true parametric CAD parts inside FreeCAD, execute Python macros, and inspect viewport screenshots.",
+      "desc_zh": "高星 MIT 开源 FreeCAD MCP 服务（约 3.6k Stars），让大模型在 FreeCAD 内创建与修改真参数化零件、运行宏脚本并回传视口截图校验。"
+    },
+    {
+      "name": "MCP for Unity",
+      "slug": "CoplayDev/unity-mcp",
+      "url": "https://github.com/CoplayDev/unity-mcp",
+      "category": "dcc-game-engines",
+      "year": 2025,
+      "stars": 15618,
+      "tags": [
+        "Unity Editor",
+        "MCP",
+        "C#",
+        "MIT"
+      ],
+      "desc_en": "Widely adopted MIT-licensed bridge (~15.6k+ stars) connecting LLMs to the Unity Editor with 48 MCP tools for scene hierarchies, C# scripts, Roslyn validation, asset creation, testing, and multi-instance routing.",
+      "desc_zh": "高星 MIT 开源 Unity MCP 桥接器（15.6k+ Stars），提供 48 个核心工具，支持大模型直接操控 Unity 场景对象、编辑并校验 C# 脚本、管理资产与自动化测试。"
+    },
+    {
+      "name": "Godot AI",
+      "slug": "hi-godot/godot-ai",
+      "url": "https://github.com/hi-godot/godot-ai",
+      "category": "dcc-game-engines",
+      "year": 2026,
+      "stars": 4200,
+      "tags": [
+        "Godot 4",
+        "MCP",
+        "MIT"
+      ],
+      "desc_en": "Production-grade open-source MCP server and plugin for the Godot Engine (from the creators of MCP for Unity), letting agents build scenes, edit GDScript, connect signals, and run tests.",
+      "desc_zh": "由 MCP for Unity 团队打造的 Godot 4 生产级开源 MCP 插件，支持 AI Agent 构建场景树、编写 GDScript、绑定信号并执行场景测试。"
+    },
+    {
+      "name": "img2threejs",
+      "slug": "img2threejs/img2threejs",
+      "url": "https://github.com/img2threejs/img2threejs",
+      "category": "web-3d",
+      "year": 2026,
+      "stars": 23400,
+      "tags": [
+        "Three.js",
+        "Image-to-Code",
+        "Procedural"
+      ],
+      "desc_en": "Turns a reference image into a clean procedural THREE.Group factory composed of Three.js primitives and procedural materials—ideal for lightweight props and mechanical models.",
+      "desc_zh": "输入参考图即可输出由 Three.js 基础几何体与程序化材质构成的 THREE.Group 工厂代码，以“图转代码流水线”方式高效生成游戏道具与机械物体。"
+    },
+    {
+      "name": "threejs-skills",
+      "slug": "cloudai-x/threejs-skills",
+      "url": "https://github.com/cloudai-x/threejs-skills",
+      "category": "web-3d",
+      "year": 2026,
+      "stars": 5400,
+      "tags": [
+        "Three.js",
+        "Agent Skill",
+        "Single HTML"
+      ],
+      "desc_en": "Fast, self-contained Three.js scene authoring skill pack for coding agents—ranked fastest overall in the awesome-3d-skills benchmark, outputting ready-to-open browser scenes.",
+      "desc_zh": "面向编程 Agent 的轻量 Three.js 场景编写技能包，在 awesome-3d-skills 基准中速度排名第一，直接输出可独立打开的浏览器 3D 页面。"
+    },
+    {
+      "name": "threejs-game-skills",
+      "slug": "majidmanzarpour/threejs-game-skills",
+      "url": "https://github.com/majidmanzarpour/threejs-game-skills",
+      "category": "web-3d",
+      "year": 2026,
+      "stars": 4000,
+      "tags": [
+        "Three.js",
+        "Game Scenes",
+        "GLB Export"
+      ],
+      "desc_en": "Richer Web 3D game-scene authoring skill pack emphasizing lighting, interior detail, and reusable .glb asset exports.",
+      "desc_zh": "侧重细节与光影表现的 Three.js 游戏场景技能包，支持自动补全环境细节并导出可复用的 .glb 资产。"
+    },
+    {
+      "name": "webgpu-claude-skill",
+      "slug": "dgreenheck/webgpu-claude-skill",
+      "url": "https://github.com/dgreenheck/webgpu-claude-skill",
+      "category": "web-3d",
+      "year": 2026,
+      "stars": 1300,
+      "tags": [
+        "WebGPU",
+        "TSL Shaders",
+        "Claude Skill"
+      ],
+      "desc_en": "Specialized Claude skill focused on modern WebGPU pipelines and Three.js Shading Language (TSL) node materials.",
+      "desc_zh": "专注现代 WebGPU 渲染管线与 Three.js 着色器语言（TSL）节点材质的 Claude 专项技能。"
+    },
+    {
+      "name": "v2fun-ai-3d",
+      "slug": "V2Fun-Research/v2fun-ai-3d",
+      "url": "https://github.com/V2Fun-Research/v2fun-ai-3d",
+      "category": "web-3d",
+      "year": 2026,
+      "stars": 9,
+      "tags": [
+        "Hybrid 3D",
+        "Three.js",
+        "GLB"
+      ],
+      "desc_en": "Hybrid workflow combining neural AI-generated 3D meshes with procedural Three.js scene assembly and GLB export.",
+      "desc_zh": "结合神经生成式 3D 网格与程序化 Three.js 场景装配的混合式 Web 3D 工作流，支持 GLB 导出。"
+    },
+    {
+      "name": "AniGen",
+      "slug": "VAST-AI-Research/AniGen",
+      "url": "https://github.com/VAST-AI-Research/AniGen",
+      "category": "rigging-animation",
+      "year": 2026,
+      "stars": 633,
+      "tags": [
+        "SIGGRAPH 2026",
+        "S³ Fields",
+        "Animate-Ready"
+      ],
+      "desc_en": "SIGGRAPH 2026 unified S³ Fields (Shape, Skeleton, Skinning) model that turns a single image directly into an animate-ready 3D asset with mesh, skeleton, and smooth skinning weights.",
+      "desc_zh": "SIGGRAPH 2026 统一 S³ 场（形状+骨架+蒙皮）模型，输入单张图像即可直接输出带网格、骨架与平滑蒙皮权重、可直接被动作数据驱动的 3D 资产。"
+    },
+    {
+      "name": "UniRig",
+      "slug": "VAST-AI-Research/UniRig",
+      "url": "https://github.com/VAST-AI-Research/UniRig",
+      "category": "rigging-animation",
+      "year": 2025,
+      "stars": 2800,
+      "tags": [
+        "SIGGRAPH 2025",
+        "Auto-Rigging",
+        "Skinning"
+      ],
+      "desc_en": "SIGGRAPH 2025 unified auto-rigging framework predicting valid skeleton trees and per-vertex skinning weights across humans, animals, and objects (also links to successor SkinTokens).",
+      "desc_zh": "SIGGRAPH 2025 通用自动绑骨与蒙皮框架，可统一处理人物、动物与道具的骨架树生成与逐顶点蒙皮权重预测（后续升级为 SkinTokens）。"
+    },
+    {
+      "name": "RigMo",
+      "slug": "haoz19/RigMo",
+      "url": "https://github.com/haoz19/RigMo",
+      "category": "rigging-animation",
+      "year": 2026,
+      "stars": 12,
+      "tags": [
+        "CVPR 2026",
+        "No-GT Rigging",
+        "4D Animation"
+      ],
+      "desc_en": "CVPR 2026 generative animation framework jointly discovering Gaussian bone rigs, skinning weights, and motion dynamics directly from raw mesh sequences without manual skeleton annotations.",
+      "desc_zh": "CVPR 2026 无人工骨架标注的生成式动画框架，直接从原始网格序列中联合学习绑定结构、蒙皮权重与运动动力学。"
+    },
+    {
+      "name": "HoloPart",
+      "slug": "VAST-AI-Research/HoloPart",
+      "url": "https://github.com/VAST-AI-Research/HoloPart",
+      "category": "rigging-animation",
+      "year": 2025,
+      "stars": 682,
+      "tags": [
+        "Part Segmentation",
+        "Amodal 3D",
+        "Watertight Parts"
+      ],
+      "desc_en": "Generative 3D part amodal segmentation framework built on TripoSG that decomposes a segmented mesh and completes occluded interiors into distinct, watertight semantic parts.",
+      "desc_zh": "基于 TripoSG 的生成式 3D 部件非模态分割框架，可将单个整体网格拆解并补全内部遮挡结构，输出语义独立且水密的多个部件。"
+    },
+    {
+      "name": "Modly",
+      "slug": "lightningpixel/modly",
+      "url": "https://github.com/lightningpixel/modly",
+      "category": "local-studios",
+      "year": 2026,
+      "stars": 9200,
+      "tags": [
+        "Desktop App",
+        "Win/Linux/Mac",
+        "GGUF"
+      ],
+      "desc_en": "Cross-platform local desktop app (Windows, Linux, Apple Silicon) running image-to-3D models via installable GitHub extensions including Hunyuan3D Mini, TripoSG, and TRELLIS.2 GGUF.",
+      "desc_zh": "跨平台本地桌面客户端（支持 Windows/Linux/Apple Silicon），通过插件化方式一键运行 Hunyuan3D Mini、TripoSG 与 TRELLIS.2 GGUF 等图生 3D 模型。"
+    },
+    {
+      "name": "AssetFurnace (image-to-3dlab)",
+      "slug": "Bingeljell/image-to-3dlab",
+      "url": "https://github.com/Bingeljell/image-to-3dlab",
+      "category": "local-studios",
+      "year": 2026,
+      "stars": 1500,
+      "tags": [
+        "Local Studio",
+        "MCP",
+        "Auto-Rig",
+        "CUDA/ROCm/Metal"
+      ],
+      "desc_en": "All-in-one local 3D studio and MCP server turning prompts or images into textured, auto-rigged, animated characters (TRELLIS.2, Hunyuan3D, SF3D, SkinTokens) on NVIDIA, AMD ROCm, and Apple Silicon.",
+      "desc_zh": "一体化本地 3D 工作室与 MCP 服务，串联 TRELLIS.2、Hunyuan3D 与 SkinTokens，在 NVIDIA/AMD/Apple Silicon 上完成从生图到贴图、绑骨和动画全流程。"
+    },
+    {
+      "name": "AstraForge",
+      "slug": "Snodrod/AstraForge",
+      "url": "https://github.com/Snodrod/AstraForge",
+      "category": "local-studios",
+      "year": 2026,
+      "stars": 70,
+      "tags": [
+        "Game Studio",
+        "MCP",
+        "Godot/Unity/Unreal/Bevy"
+      ],
+      "desc_en": "Local game-asset studio with MCP support exporting rigged, animated assets and ready-to-import packages for Godot, Unity, Unreal Engine, and Bevy.",
+      "desc_zh": "支持 MCP 的本地游戏资产生成工作室，可直接导出带绑骨动画的 Godot、Unity、Unreal 与 Bevy 引擎资源包。"
+    },
+    {
+      "name": "ComfyUI-3D-Pack",
+      "slug": "MrForExample/ComfyUI-3D-Pack",
+      "url": "https://github.com/MrForExample/ComfyUI-3D-Pack",
+      "category": "local-studios",
+      "year": 2024,
+      "stars": 4000,
+      "tags": [
+        "ComfyUI",
+        "Mesh/UV/3DGS",
+        "Multi-Model"
+      ],
+      "desc_en": "Extensive ComfyUI node suite bringing mesh generation, part segmentation, UV texturing, NeRF, and 3D Gaussian Splatting (InstantMesh, TripoSR, Unique3D, PartCrafter, etc.) into node graphs.",
+      "desc_zh": "庞大的 ComfyUI 3D 节点生态，集成网格生成、部件分割、UV 贴图、NeRF 与 3DGS 算法节点（Windows 环境常搭配 Comfy3D-WinPortable 使用）。"
+    },
+    {
+      "name": "ComfyUI-Hunyuan3D-2.1",
+      "slug": "visualbruno/ComfyUI-Hunyuan3d-2-1",
+      "url": "https://github.com/visualbruno/ComfyUI-Hunyuan3d-2-1",
+      "category": "local-studios",
+      "year": 2025,
+      "stars": 405,
+      "tags": [
+        "ComfyUI",
+        "Hunyuan3D 2.1",
+        "PBR"
+      ],
+      "desc_en": "Actively maintained ComfyUI custom-node wrapper dedicated to running Hunyuan3D 2.1 shape and full PBR texture pipelines cleanly.",
+      "desc_zh": "持续维护的 ComfyUI 专用节点封装，用于在 ComfyUI 中流畅运行 Hunyuan3D 2.1 的几何与全 PBR 材质工作流。"
+    },
+    {
+      "name": "awesome-3d-skills",
+      "slug": "zhuyansen/awesome-3d-skills",
+      "url": "https://github.com/zhuyansen/awesome-3d-skills",
+      "category": "awesome-benchmarks",
+      "year": 2026,
+      "stars": 52,
+      "tags": [
+        "249 Tools",
+        "Security Graded",
+        "Cost Benchmarks"
+      ],
+      "desc_en": "Directory of 249 security-graded MCP servers and agent skills across Blender, Unity, Godot, Unreal, CAD, and Three.js—complete with side-by-side API cost, render time, and visual quality benchmarks.",
+      "desc_zh": "收录 249 个经安全评级的 3D MCP 服务与 Agent 技能（覆盖 Blender/CAD/游戏引擎/Three.js），并提供端到端 API 成本、耗时与视觉质量实测横评。"
+    },
+    {
+      "name": "awesome-ai-3d",
+      "slug": "DU8866-nice/awesome-ai-3d",
+      "url": "https://github.com/DU8866-nice/awesome-ai-3d",
+      "category": "awesome-benchmarks",
+      "year": 2026,
+      "stars": null,
+      "tags": [
+        "Chinese Curated",
+        "~69 Repos",
+        "Phishing Alerts"
+      ],
+      "desc_en": "Chinese-maintained catalog of ~69 AI × 3D open-source tools organized by agent engines, Blender × AI, CAD, image-to-3D, rigging, and benchmarks—with warnings flagging phishing/fake repos.",
+      "desc_zh": "中文维护的 AI × 3D 开源工具大全，按无头引擎、Blender、CAD、图生 3D、绑骨动画与基准清晰分类，收录约 69 个项目并特别标注钓鱼/仿冒仓库。"
+    },
+    {
+      "name": "awesome-3D-Generative-Models",
+      "slug": "wendashi/awesome-3D-Generative-Models",
+      "url": "https://github.com/wendashi/awesome-3D-Generative-Models",
+      "category": "awesome-benchmarks",
+      "year": 2025,
+      "stars": 65,
+      "tags": [
+        "Papers + Code",
+        "3D Base Models",
+        "World Models"
+      ],
+      "desc_en": "Up-to-date tracker of neural 3D generative foundation models, mesh retopology, UV unwrapping, PBR texturing, rigging, and world models (covering TRELLIS.2, MegaParts, HY-World, etc.).",
+      "desc_zh": "紧跟前沿的 3D 生成基础模型与世界模型论文/代码索引，覆盖 3D 表示、重拓扑、UV 展开、PBR 纹理、绑骨及 MegaParts、HY-World 等最新工作。"
+    },
+    {
+      "name": "Awesome-3D-Generative-AI-Spatial-Modeling",
+      "slug": "ishandutta2007/Awesome-3D-Generative-AI-Spatial-Modeling",
+      "url": "https://github.com/ishandutta2007/Awesome-3D-Generative-AI-Spatial-Modeling",
+      "category": "awesome-benchmarks",
+      "year": 2025,
+      "stars": null,
+      "tags": [
+        "Spatial AI",
+        "Generative 3D",
+        "Awesome List"
+      ],
+      "desc_en": "English curated list spanning generative 3D modeling, spatial intelligence, neural reconstruction, and open-source spatial frameworks.",
+      "desc_zh": "聚焦生成式 3D 与空间建模方向的英文精选 Awesome 仓库列表。"
+    },
+    {
+      "name": "Awesome-Text-to-3D",
+      "slug": "yyeboah/Awesome-Text-to-3D",
+      "url": "https://github.com/yyeboah/Awesome-Text-to-3D",
+      "category": "awesome-benchmarks",
+      "year": 2023,
+      "stars": 617,
+      "tags": [
+        "560+ Works",
+        "Citation Counts",
+        "X-to-3D"
+      ],
+      "desc_en": "Long-running academic index of 560+ Text-to-3D and Diffusion-to-3D works (with Semantic Scholar citation counts) spanning X-to-3D, 3D editing, avatars, dynamic content, and world models.",
+      "desc_zh": "长期维护的 Text-to-3D / Diffusion-to-3D 学术索引（收录 560+ 篇并附引用数），覆盖 X-to-3D、3D 编辑、虚拟人、动态生成与世界模型。"
+    },
+    {
+      "name": "awesome-ai-archviz",
+      "slug": "QuantGeekDev/awesome-ai-archviz",
+      "url": "https://github.com/QuantGeekDev/awesome-ai-archviz",
+      "category": "awesome-benchmarks",
+      "year": 2025,
+      "stars": 145,
+      "tags": [
+        "ArchViz",
+        "MCP",
+        "Architecture"
+      ],
+      "desc_en": "Curated collection of open-source AI rendering, modeling, and MCP tools geared specifically toward architectural visualization workflows.",
+      "desc_zh": "专门面向建筑可视化（ArchViz）工作流的开源 AI 建模、渲染与 MCP 工具集合。"
+    },
+    {
+      "name": "awesome-aec-mcp",
+      "slug": "Daviidro/awesome-aec-mcp",
+      "url": "https://github.com/Daviidro/awesome-aec-mcp",
+      "category": "awesome-benchmarks",
+      "year": 2025,
+      "stars": 1,
+      "tags": [
+        "AEC",
+        "BIM",
+        "CAD MCP"
+      ],
+      "desc_en": "Focused directory cataloging Model Context Protocol (MCP) servers for Architecture, Engineering, Construction (AEC), BIM, and CAD tools.",
+      "desc_zh": "专注建筑、工程与施工（AEC）、BIM 及 CAD 领域的 MCP 服务器精选导航目录。"
+    }
+  ]
+}
+  </script>
+
+  <script>
+    const { categories: CATEGORIES, projects: REPOS } = JSON.parse(
+      document.getElementById("catalog-data").textContent
+    );
+
+    // Restore any locally cached live star updates
+    const CACHE_KEY = "ai3d_live_stars_v3";
+    try {
+      const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "{}");
+      if (cached && cached.stars) {
+        REPOS.forEach(r => {
+          if (typeof cached.stars[r.slug] === "number") {
+            r.stars = cached.stars[r.slug];
+          }
+        });
+      }
+    } catch (_) {}
+
+    const I18N = {
+      en: {
+        title: "Awesome AI 3D Modeling",
+        brand: "AI 3D Modeling",
+        subtitle: "Find tools for AI-assisted 3D modeling, parametric CAD, 3D generation, and scene reconstruction.",
+        refreshBtn: "↻ Refresh Stars",
+        refreshingBtn: "↻ Syncing...",
+        langBtn: "简体中文",
+        darkBtn: "☾ Dark",
+        lightBtn: "☀ Light",
+        statsHeading: "Directory Snapshot",
+        statTotal: "Projects",
+        statVisible: "Showing",
+        statStars: "Visible Stars",
+        statCats: "Categories",
+        guideHeading: "Where to start",
+        guideItems: [
+          "<strong>Scriptable CAD</strong> · Sculta, text-to-cad, or Bob",
+          "<strong>Generate 3D assets</strong> · Hunyuan3D, TRELLIS, or PartCrafter",
+          "<strong>Reconstruct a scene</strong> · COLMAP or Gaussian Splatting",
+          "<strong>Integrate or rig</strong> · mcp-for-blender, RhinoMCP, or UniRig"
+        ],
+        controlsLabel: "Filters and display controls",
+        searchLabel: "Search projects",
+        searchPlaceholder: "Search projects, tags, or descriptions…",
+        groupLabel: "Group projects",
+        sortLabel: "Sort projects",
+        viewLabel: "Project layout",
+        groupCategory: "By Category",
+        groupYear: "By Year",
+        groupNone: "All Ranked",
+        sortStarsDesc: "★ Stars: High → Low",
+        sortStarsAsc: "★ Stars: Low → High",
+        sortYearDesc: "Year: Newest First",
+        sortYearAsc: "Year: Oldest First",
+        sortNameAsc: "Name: A → Z",
+        viewGrid: "Cards",
+        viewList: "List",
+        starsFilter: "Stars:",
+        yearFilter: "Year:",
+        catFilter: "Category:",
+        all: "All",
+        tier10k: "10k+ ★",
+        tier1k: "1k+ ★",
+        tier500: "500+ ★",
+        tierUnder500: "< 500 ★",
+        repoCountUnit: "repos",
+        yearSectionPrefix: "Released in ",
+        yearSectionSuffix: "",
+        yearSectionDesc: "Repositories first publicly released or open-sourced in this year.",
+        rankedTitle: "All Matching Repositories",
+        rankedDescStarsDesc: "Global leaderboard ranked from highest to lowest GitHub stars.",
+        rankedDescStarsAsc: "Sorted from lowest to highest GitHub stars (hidden gems & newly launched projects first).",
+        rankedDescYear: "Flat chronological list across all categories.",
+        rankedDescName: "Alphabetical list across all categories.",
+        emptyTitle: "No matching repositories found.",
+        emptyHint: "Try clearing your search query or resetting the active filters.",
+        resetBtn: "Reset Filters",
+        starCount: (count) => `${count.toLocaleString("en-US")} GitHub stars`,
+        starUnknown: "GitHub stars unavailable",
+        footerLeft: "Project links open in a new tab.",
+        footerRight: "Star counts start with a snapshot. Refresh Stars checks matching GitHub projects for updates.",
+        syncProgress: (done, total) => `Fetching live stars from GitHub API (${done}/${total})...`,
+        syncDone: (updated, total) => `Refreshed stars for ${updated} of ${total} matching GitHub projects.`,
+        syncRateLimited: (updated) => `GitHub's API rate limit was reached after refreshing ${updated} projects. Try again later.`
+      },
+      zh: {
+        title: "AI 3D 建模项目图谱",
+        brand: "AI 3D 建模",
+        subtitle: "查找适用于 AI 辅助 3D 建模、参数化 CAD、3D 生成和场景重建的工具。",
+        refreshBtn: "↻ 刷新实时星标",
+        refreshingBtn: "↻ 同步中...",
+        langBtn: "English",
+        darkBtn: "☾ 深色",
+        lightBtn: "☀ 浅色",
+        statsHeading: "仓库概览",
+        statTotal: "项目总数",
+        statVisible: "当前显示",
+        statStars: "当前星标总计",
+        statCats: "分类数量",
+        guideHeading: "从这里开始",
+        guideItems: [
+          "<strong>脚本化 CAD</strong> · Sculta、text-to-cad 或 Bob",
+          "<strong>生成 3D 资产</strong> · Hunyuan3D、TRELLIS 或 PartCrafter",
+          "<strong>重建场景</strong> · COLMAP 或 Gaussian Splatting",
+          "<strong>软件集成与绑骨</strong> · mcp-for-blender、RhinoMCP 或 UniRig"
+        ],
+        controlsLabel: "筛选与显示选项",
+        searchLabel: "搜索项目",
+        searchPlaceholder: "搜索项目、技术标签或中英文描述…",
+        groupLabel: "项目分组",
+        sortLabel: "项目排序",
+        viewLabel: "项目布局",
+        groupCategory: "按分类浏览",
+        groupYear: "按年份浏览",
+        groupNone: "全站排行",
+        sortStarsDesc: "★ 星标：从高到低",
+        sortStarsAsc: "★ 星标：从低到高",
+        sortYearDesc: "年份：最新优先",
+        sortYearAsc: "年份：最早优先",
+        sortNameAsc: "名称：A → Z",
+        viewGrid: "卡片",
+        viewList: "列表",
+        starsFilter: "星标：",
+        yearFilter: "年份：",
+        catFilter: "分类筛选：",
+        all: "全部",
+        tier10k: "10k+ ★",
+        tier1k: "1k+ ★",
+        tier500: "500+ ★",
+        tierUnder500: "500 以下",
+        repoCountUnit: "个仓库",
+        yearSectionPrefix: "",
+        yearSectionSuffix: " 年发布",
+        yearSectionDesc: "该年份首次开源发布或公开论文代码的 AI 3D 建模相关项目。",
+        rankedTitle: "全部匹配仓库排行",
+        rankedDescStarsDesc: "按 GitHub 星标数从高到低全局排序。",
+        rankedDescStarsAsc: "按 GitHub 星标数从低到高排序（便于发现新兴/冷门宝藏项目）。",
+        rankedDescYear: "跨分类按发布年份平铺展示。",
+        rankedDescName: "跨分类按字母顺序平铺展示。",
+        emptyTitle: "未找到匹配的仓库。",
+        emptyHint: "请尝试清空搜索关键词或重置当前筛选条件。",
+        resetBtn: "重置筛选",
+        starCount: (count) => `${count.toLocaleString("zh-CN")} 个 GitHub 星标`,
+        starUnknown: "暂无 GitHub 星标数据",
+        footerLeft: "项目链接将在新标签页打开。",
+        footerRight: "默认显示星标快照。点击「刷新实时星标」可更新符合筛选条件的 GitHub 项目。",
+        syncProgress: (done, total) => `正在通过 GitHub API 拉取实时星标 (${done}/${total})...`,
+        syncDone: (updated, total) => `已刷新 ${total} 个匹配项目中的 ${updated} 个 GitHub 项目星标。`,
+        syncRateLimited: (updated) => `刷新 ${updated} 个项目后达到 GitHub API 限额，请稍后重试。`
+      }
+    };
+
+    function savedPreference(key) {
+      try {
+        return localStorage.getItem(key);
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function savePreference(key, value) {
+      try {
+        localStorage.setItem(key, value);
+      } catch (_) {}
+    }
+
+    const requestedLanguage = new URLSearchParams(location.search).get("lang");
+    const preferredLanguage = requestedLanguage === "en" || requestedLanguage === "zh"
+      ? requestedLanguage
+      : savedPreference("ai3d_lang");
+
+    const state = {
+      lang: preferredLanguage === "zh" ? "zh" : "en",
+      theme: savedPreference("ai3d_theme") === "dark" ? "dark" : "light",
+      groupBy: "category",      // 'category' | 'year' | 'none'
+      sortBy: "stars-desc",     // 'stars-desc' | 'stars-asc' | 'year-desc' | 'year-asc' | 'name-asc'
+      viewMode: "grid",         // 'grid' | 'list'
+      search: "",
+      starTier: "all",          // 'all' | '10k' | '1k' | '500' | 'under500'
+      year: "all",
+      category: "all",
+      syncing: false
+    };
+
+    const catMap = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
+    const uniqueYears = [...new Set(REPOS.map(r => r.year))].sort((a, b) => b - a);
+
+    const els = {
+      appTitle: document.getElementById("app-title"),
+      brandName: document.getElementById("brand-name"),
+      appSubtitle: document.getElementById("app-subtitle"),
+      refreshStars: document.getElementById("refresh-stars"),
+      syncStatus: document.getElementById("sync-status"),
+      langToggle: document.getElementById("lang-toggle"),
+      themeToggle: document.getElementById("theme-toggle"),
+      statsHeading: document.getElementById("stats-heading"),
+      statTotal: document.getElementById("stat-total"),
+      statVisible: document.getElementById("stat-visible"),
+      statStars: document.getElementById("stat-stars"),
+      statCats: document.getElementById("stat-cats"),
+      statTotalLabel: document.getElementById("stat-total-label"),
+      statVisibleLabel: document.getElementById("stat-visible-label"),
+      statStarsLabel: document.getElementById("stat-stars-label"),
+      statCatsLabel: document.getElementById("stat-cats-label"),
+      guideHeading: document.getElementById("guide-heading"),
+      guideList: document.getElementById("guide-list"),
+      controls: document.getElementById("controls"),
+      searchInput: document.getElementById("search-input"),
+      groupOptions: document.getElementById("group-options"),
+      groupCategory: document.getElementById("group-category"),
+      groupYear: document.getElementById("group-year"),
+      groupNone: document.getElementById("group-none"),
+      sortSelect: document.getElementById("sort-select"),
+      viewOptions: document.getElementById("view-options"),
+      viewGrid: document.getElementById("view-grid"),
+      viewList: document.getElementById("view-list"),
+      labelStarsFilter: document.getElementById("label-stars-filter"),
+      labelYearFilter: document.getElementById("label-year-filter"),
+      labelCatFilter: document.getElementById("label-cat-filter"),
+      starsChips: document.getElementById("stars-chips"),
+      yearChips: document.getElementById("year-chips"),
+      categoryChips: document.getElementById("category-chips"),
+      repoContainer: document.getElementById("repo-container"),
+      footerLeft: document.getElementById("footer-left"),
+      footerRight: document.getElementById("footer-right")
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatStars(n) {
+      if (typeof n !== "number" || Number.isNaN(n)) return "—";
+      if (n >= 100000) return `${(n / 1000).toFixed(0)}k`;
+      if (n >= 1000) return `${(n / 1000).toFixed(1).replace(/\.0$/, "")}k`;
+      return n.toLocaleString("en-US");
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      const t = I18N[state.lang];
+      els.themeToggle.textContent = state.theme === "dark" ? t.lightBtn : t.darkBtn;
+    }
+
+    function renderChip(options, dimension, selected) {
+      return options.map(({ value, label }) => {
+        const active = selected === value;
+        return `<button type="button" class="chip${active ? " active" : ""}" data-${dimension}="${value}" aria-pressed="${active}">${escapeHtml(label)}</button>`;
+      }).join("");
+    }
+
+    function renderChips() {
+      const t = I18N[state.lang];
+
+      const starOptions = [
+        { value: "all", label: t.all },
+        { value: "10k", label: t.tier10k },
+        { value: "1k", label: t.tier1k },
+        { value: "500", label: t.tier500 },
+        { value: "under500", label: t.tierUnder500 }
+      ];
+      els.starsChips.innerHTML = renderChip(starOptions, "stars", state.starTier);
+
+      const yearOptions = [{ value: "all", label: t.all }, ...uniqueYears.map(y => ({ value: String(y), label: String(y) }))];
+      els.yearChips.innerHTML = renderChip(yearOptions, "year", state.year);
+
+      const catOptions = [
+        { value: "all", label: t.all },
+        ...CATEGORIES.map(c => ({ value: c.id, label: c[state.lang] }))
+      ];
+      els.categoryChips.innerHTML = renderChip(catOptions, "category", state.category);
+    }
+
+    function getFilteredRepos() {
+      const q = state.search.trim().toLowerCase();
+      return REPOS.filter(r => {
+        if (state.year !== "all" && String(r.year) !== state.year) return false;
+        if (state.category !== "all" && r.category !== state.category) return false;
+
+        if (state.starTier !== "all") {
+          const s = typeof r.stars === "number" ? r.stars : -1;
+          if (state.starTier === "10k" && s < 10000) return false;
+          if (state.starTier === "1k" && s < 1000) return false;
+          if (state.starTier === "500" && s < 500) return false;
+          if (state.starTier === "under500" && (s >= 500 || s < 0)) return false;
+        }
+
+        if (q) {
+          const hay = [
+            r.name, r.slug, r.desc_en, r.desc_zh, String(r.year),
+            ...(r.tags || []),
+            catMap[r.category]?.en || "",
+            catMap[r.category]?.zh || ""
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function sortRepos(list) {
+      return [...list].sort((a, b) => {
+        const sa = typeof a.stars === "number" ? a.stars : null;
+        const sb = typeof b.stars === "number" ? b.stars : null;
+
+        if (state.sortBy === "stars-desc") {
+          if (sa === null && sb === null) return b.year - a.year || a.name.localeCompare(b.name);
+          if (sa === null) return 1;
+          if (sb === null) return -1;
+          return sb - sa || b.year - a.year || a.name.localeCompare(b.name);
+        }
+        if (state.sortBy === "stars-asc") {
+          if (sa === null && sb === null) return b.year - a.year || a.name.localeCompare(b.name);
+          if (sa === null) return 1;
+          if (sb === null) return -1;
+          return sa - sb || b.year - a.year || a.name.localeCompare(b.name);
+        }
+        if (state.sortBy === "year-desc") {
+          return b.year - a.year || (sb ?? -1) - (sa ?? -1) || a.name.localeCompare(b.name);
+        }
+        if (state.sortBy === "year-asc") {
+          return a.year - b.year || (sb ?? -1) - (sa ?? -1) || a.name.localeCompare(b.name);
+        }
+        return a.name.localeCompare(b.name);
+      });
+    }
+
+    function renderCard(repo, showCategoryPill, rankNum) {
+      const t = I18N[state.lang];
+      const desc = state.lang === "zh" ? repo.desc_zh : repo.desc_en;
+      const catName = state.lang === "zh" ? catMap[repo.category].zh : catMap[repo.category].en;
+      const tagsHtml = (repo.tags || []).map(tag => `<span class="tag">${escapeHtml(tag)}</span>`).join("");
+      const catHtml = showCategoryPill ? `<span class="cat-pill">${escapeHtml(catName)}</span>` : "";
+      const hasStars = typeof repo.stars === "number";
+      const starText = hasStars ? formatStars(repo.stars) : "—";
+      const starTitle = hasStars ? t.starCount(repo.stars) : t.starUnknown;
+      const rankHtml = rankNum ? `<span class="rank-badge">#${rankNum}</span>` : "";
+
+      return `
+        <a class="repo-card" href="${escapeHtml(repo.url)}" target="_blank" rel="noopener noreferrer">
+          <div class="card-top">
+            <div>
+              <div class="repo-name-row">
+                ${rankHtml}
+                <div class="repo-name">
+                  <span>${escapeHtml(repo.name)}</span>
+                  <svg class="arrow-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+                </div>
+              </div>
+              <div class="repo-slug">${escapeHtml(repo.slug)}</div>
+            </div>
+            <div class="badges-right">
+              <span class="star-badge ${hasStars ? "" : "unknown"}" title="${escapeHtml(starTitle)}">★ ${escapeHtml(starText)}</span>
+              <span class="year-badge">${repo.year}</span>
+            </div>
+          </div>
+          <p class="repo-desc">${escapeHtml(desc)}</p>
+          <div class="card-footer">
+            ${catHtml}
+            ${tagsHtml}
+          </div>
+        </a>
+      `;
+    }
+
+    function renderRepos() {
+      const t = I18N[state.lang];
+      const filtered = getFilteredRepos();
+      const visibleStars = filtered.reduce((acc, r) => acc + (typeof r.stars === "number" ? r.stars : 0), 0);
+
+      els.statTotal.textContent = REPOS.length;
+      els.statVisible.textContent = filtered.length;
+      els.statStars.textContent = `★ ${formatStars(visibleStars)}`;
+      els.statCats.textContent = CATEGORIES.length;
+
+      if (filtered.length === 0) {
+        els.repoContainer.innerHTML = `
+          <div class="empty-state">
+            <h3 style="margin:0 0 6px;color:var(--text);">${escapeHtml(t.emptyTitle)}</h3>
+            <p style="margin:0 0 16px;font-size:0.88rem;">${escapeHtml(t.emptyHint)}</p>
+            <button type="button" class="btn primary" id="reset-filters-btn">${escapeHtml(t.resetBtn)}</button>
+          </div>
+        `;
+        const resetBtn = document.getElementById("reset-filters-btn");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", () => {
+            state.search = "";
+            state.starTier = "all";
+            state.year = "all";
+            state.category = "all";
+            els.searchInput.value = "";
+            renderAll();
+            els.searchInput.focus();
+          });
+        }
+        return;
+      }
+
+      const gridClass = state.viewMode === "list" ? "repo-grid compact" : "repo-grid";
+      let html = "";
+
+      if (state.groupBy === "category") {
+        CATEGORIES.forEach(cat => {
+          const items = sortRepos(filtered.filter(r => r.category === cat.id));
+          if (!items.length) return;
+          const catStars = items.reduce((acc, r) => acc + (typeof r.stars === "number" ? r.stars : 0), 0);
+          const title = cat[state.lang];
+          const desc = state.lang === "zh" ? cat.desc_zh : cat.desc_en;
+          html += `
+            <section class="group-section">
+              <div class="group-header">
+                <div class="group-title-wrap">
+                  <h2 class="group-title">${escapeHtml(title)}</h2>
+                  <span class="group-count">${items.length} ${escapeHtml(t.repoCountUnit)} · ★ ${escapeHtml(formatStars(catStars))}</span>
+                </div>
+                <p class="group-desc">${escapeHtml(desc)}</p>
+              </div>
+              <div class="${gridClass}">
+                ${items.map(r => renderCard(r, false, null)).join("")}
+              </div>
+            </section>
+          `;
+        });
+      } else if (state.groupBy === "year") {
+        const yearAsc = state.sortBy === "year-asc";
+        const yearsOrder = [...new Set(filtered.map(r => r.year))].sort((a, b) =>
+          yearAsc ? a - b : b - a
+        );
+        yearsOrder.forEach(year => {
+          const items = sortRepos(filtered.filter(r => r.year === year));
+          const yearStars = items.reduce((acc, r) => acc + (typeof r.stars === "number" ? r.stars : 0), 0);
+          const title = state.lang === "zh"
+            ? `${year}${t.yearSectionSuffix}`
+            : `${t.yearSectionPrefix}${year}`;
+          html += `
+            <section class="group-section">
+              <div class="group-header">
+                <div class="group-title-wrap">
+                  <h2 class="group-title">${escapeHtml(title)}</h2>
+                  <span class="group-count">${items.length} ${escapeHtml(t.repoCountUnit)} · ★ ${escapeHtml(formatStars(yearStars))}</span>
+                </div>
+                <p class="group-desc">${escapeHtml(t.yearSectionDesc)}</p>
+              </div>
+              <div class="${gridClass}">
+                ${items.map(r => renderCard(r, true, null)).join("")}
+              </div>
+            </section>
+          `;
+        });
+      } else {
+        const items = sortRepos(filtered);
+        let desc = t.rankedDescStarsDesc;
+        if (state.sortBy === "stars-asc") desc = t.rankedDescStarsAsc;
+        else if (state.sortBy.startsWith("year")) desc = t.rankedDescYear;
+        else if (state.sortBy === "name-asc") desc = t.rankedDescName;
+
+        html = `
+          <section class="group-section">
+            <div class="group-header">
+              <div class="group-title-wrap">
+                <h2 class="group-title">${escapeHtml(t.rankedTitle)}</h2>
+                <span class="group-count">${items.length} ${escapeHtml(t.repoCountUnit)} · ★ ${escapeHtml(formatStars(visibleStars))}</span>
+              </div>
+              <p class="group-desc">${escapeHtml(desc)}</p>
+            </div>
+            <div class="${gridClass}">
+              ${items.map((r, i) => renderCard(r, true, i + 1)).join("")}
+            </div>
+          </section>
+        `;
+      }
+
+      els.repoContainer.innerHTML = html;
+    }
+
+    function setPressed(button, isPressed) {
+      button.classList.toggle("active", isPressed);
+      button.setAttribute("aria-pressed", isPressed);
+    }
+
+    function renderStaticText() {
+      const t = I18N[state.lang];
+      document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
+      document.title = t.title;
+      els.appTitle.textContent = t.title;
+      els.brandName.textContent = t.brand;
+      els.appSubtitle.textContent = t.subtitle;
+      els.refreshStars.textContent = state.syncing ? t.refreshingBtn : t.refreshBtn;
+      els.langToggle.textContent = t.langBtn;
+      els.langToggle.lang = state.lang === "zh" ? "en" : "zh-CN";
+      els.statsHeading.textContent = t.statsHeading;
+      els.statTotalLabel.textContent = t.statTotal;
+      els.statVisibleLabel.textContent = t.statVisible;
+      els.statStarsLabel.textContent = t.statStars;
+      els.statCatsLabel.textContent = t.statCats;
+      els.guideHeading.textContent = t.guideHeading;
+      els.guideList.innerHTML = t.guideItems.map(item => `<li>${item}</li>`).join("");
+      els.controls.setAttribute("aria-label", t.controlsLabel);
+      els.searchInput.setAttribute("aria-label", t.searchLabel);
+      els.searchInput.placeholder = t.searchPlaceholder;
+      els.groupOptions.setAttribute("aria-label", t.groupLabel);
+      els.groupCategory.textContent = t.groupCategory;
+      els.groupYear.textContent = t.groupYear;
+      els.groupNone.textContent = t.groupNone;
+
+      const sortLabels = {
+        "stars-desc": t.sortStarsDesc,
+        "stars-asc": t.sortStarsAsc,
+        "year-desc": t.sortYearDesc,
+        "year-asc": t.sortYearAsc,
+        "name-asc": t.sortNameAsc
+      };
+      Array.from(els.sortSelect.options).forEach(opt => {
+        if (sortLabels[opt.value]) opt.textContent = sortLabels[opt.value];
+      });
+      els.sortSelect.value = state.sortBy;
+      els.sortSelect.setAttribute("aria-label", t.sortLabel);
+
+      els.viewOptions.setAttribute("aria-label", t.viewLabel);
+      els.viewGrid.textContent = t.viewGrid;
+      els.viewList.textContent = t.viewList;
+      els.labelStarsFilter.textContent = t.starsFilter;
+      els.labelYearFilter.textContent = t.yearFilter;
+      els.labelCatFilter.textContent = t.catFilter;
+      els.footerLeft.textContent = t.footerLeft;
+      els.footerRight.textContent = t.footerRight;
+
+      setPressed(els.groupCategory, state.groupBy === "category");
+      setPressed(els.groupYear, state.groupBy === "year");
+      setPressed(els.groupNone, state.groupBy === "none");
+      setPressed(els.viewGrid, state.viewMode === "grid");
+      setPressed(els.viewList, state.viewMode === "list");
+
+      applyTheme();
+    }
+
+    function renderAll() {
+      renderStaticText();
+      renderChips();
+      renderRepos();
+    }
+
+    async function refreshLiveStars() {
+      if (state.syncing) return;
+      const t = I18N[state.lang];
+      state.syncing = true;
+      els.refreshStars.disabled = true;
+      els.refreshStars.textContent = t.refreshingBtn;
+      els.syncStatus.classList.add("visible");
+
+      // Prioritize currently visible GitHub repos (especially ones without snapshot counts)
+      const targets = getFilteredRepos()
+        .filter(r => r.isGithub !== false && r.url.includes("github.com/"))
+        .sort((a, b) => (a.stars === null ? -1 : 1) - (b.stars === null ? -1 : 1));
+
+      let updated = 0;
+      let rateLimited = false;
+      const cachedStars = {};
+      try {
+        const prev = JSON.parse(localStorage.getItem(CACHE_KEY) || "{}");
+        if (prev && prev.stars) Object.assign(cachedStars, prev.stars);
+      } catch (_) {}
+
+      const batchSize = 5;
+      for (let i = 0; i < targets.length; i += batchSize) {
+        if (rateLimited) break;
+        const batch = targets.slice(i, i + batchSize);
+        els.syncStatus.textContent = I18N[state.lang].syncProgress(i, targets.length);
+
+        await Promise.all(batch.map(async repo => {
+          if (rateLimited) return;
+          try {
+            const res = await fetch(`https://api.github.com/repos/${repo.slug}`, {
+              headers: { "Accept": "application/vnd.github+json" }
+            });
+            if (res.status === 403 || res.status === 429) {
+              rateLimited = true;
+              return;
+            }
+            if (!res.ok) return;
+            const data = await res.json();
+            if (typeof data.stargazers_count === "number") {
+              repo.stars = data.stargazers_count;
+              cachedStars[repo.slug] = data.stargazers_count;
+              updated++;
+            }
+          } catch (_) {}
+        }));
+
+        renderRepos();
+      }
+
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ updatedAt: Date.now(), stars: cachedStars }));
+      } catch (_) {}
+
+      state.syncing = false;
+      els.refreshStars.disabled = false;
+      els.refreshStars.textContent = I18N[state.lang].refreshBtn;
+      els.syncStatus.textContent = rateLimited
+        ? I18N[state.lang].syncRateLimited(updated)
+        : I18N[state.lang].syncDone(updated, targets.length);
+      renderRepos();
+    }
+
+    // Event bindings
+    els.refreshStars.addEventListener("click", refreshLiveStars);
+
+    els.langToggle.addEventListener("click", () => {
+      state.lang = state.lang === "en" ? "zh" : "en";
+      savePreference("ai3d_lang", state.lang);
+      if (location.protocol === "http:" || location.protocol === "https:") {
+        const url = new URL(location.href);
+        url.searchParams.set("lang", state.lang);
+        history.replaceState(null, "", url);
+      }
+      renderAll();
+    });
+
+    els.themeToggle.addEventListener("click", () => {
+      state.theme = state.theme === "light" ? "dark" : "light";
+      savePreference("ai3d_theme", state.theme);
+      applyTheme();
+    });
+
+    els.searchInput.addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderRepos();
+    });
+
+    els.groupCategory.addEventListener("click", () => { state.groupBy = "category"; renderAll(); });
+    els.groupYear.addEventListener("click", () => { state.groupBy = "year"; renderAll(); });
+    els.groupNone.addEventListener("click", () => { state.groupBy = "none"; renderAll(); });
+
+    els.sortSelect.addEventListener("change", (e) => {
+      state.sortBy = e.target.value;
+      renderRepos();
+    });
+
+    els.viewGrid.addEventListener("click", () => { state.viewMode = "grid"; renderAll(); });
+    els.viewList.addEventListener("click", () => { state.viewMode = "list"; renderAll(); });
+
+    function bindFilter(container, dimension, stateKey) {
+      container.addEventListener("click", (e) => {
+        const button = e.target.closest(`[data-${dimension}]`);
+        if (!button) return;
+        state[stateKey] = button.dataset[dimension];
+        renderChips();
+        container.querySelector(`[aria-pressed="true"]`).focus({ preventScroll: true });
+        renderRepos();
+      });
+    }
+
+    bindFilter(els.starsChips, "stars", "starTier");
+    bindFilter(els.yearChips, "year", "year");
+    bindFilter(els.categoryChips, "category", "category");
+
+    renderAll();
+  </script>
+</body>
+</html>
